@@ -1,0 +1,2215 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Achala Dhvani | Clinical Context Voice — Real-Time Medical Translation for Hospitals &amp; Clinics</title>
+  <meta name="description" content="Achala Dhvani by Achala Enterprises (Bengaluru) — Zero-hardware browser-based medical-jargon voice translation, cultural idiom guardrails, Dosage-Lock pictogram cards, and bilingual WhatsApp discharge summaries for hospitals, clinics, and medical tourism desks." />
+  <meta property="og:title" content="Achala Dhvani — Clinical Context Voice for Hospitals &amp; Clinics" />
+  <meta property="og:description" content="Real-time medical voice translation, cultural symptom guardrails, and bilingual WhatsApp discharge cards. Zero hardware. Zero raw audio stored. Made in India, Bengaluru." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#020617" />
+
+  <!-- Fonts for Latin, Arabic, Kannada, Hindi, Bengali & Tamil legibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Arabic:wght@500;700&family=Noto+Sans+Bengali:wght@500;700&family=Noto+Sans+Devanagari:wght@500;700&family=Noto+Sans+Kannada:wght@500;700&family=Noto+Sans+Tamil:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN for zero-build GitHub Pages deployment -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Kannada', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Tamil', 'Noto Sans Arabic', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            slate: {
+              950: '#020617',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      background-color: #020617;
+      color: #f8fafc;
+      font-family: 'Inter', 'Noto Sans Kannada', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Tamil', 'Noto Sans Arabic', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    .glass-nav {
+      background: rgba(2, 6, 23, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .hero-glow {
+      background:
+        radial-gradient(circle at 18% 12%, rgba(20, 184, 166, 0.16), transparent 42%),
+        radial-gradient(circle at 82% 22%, rgba(16, 185, 129, 0.12), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.07), transparent 45%);
+    }
+    .card-surface {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.92) 0%, rgba(15, 23, 42, 0.72) 100%);
+      border: 1px solid rgba(51, 65, 85, 0.65);
+    }
+    .persona-btn.active {
+      background: linear-gradient(135deg, rgba(20, 184, 166, 0.22), rgba(16, 185, 129, 0.12));
+      border-color: rgba(45, 212, 191, 0.75);
+      color: #ffffff;
+      box-shadow: 0 10px 30px -10px rgba(20, 184, 166, 0.35);
+    }
+    .sandbox-tab.active {
+      background: rgba(20, 184, 166, 0.18);
+      border-color: rgba(45, 212, 191, 0.7);
+      color: #5eead4;
+    }
+    .wave-pill.active {
+      background: #14b8a6;
+      color: #020617;
+      border-color: #2dd4bf;
+    }
+    .pulse-ring {
+      animation: pulseRing 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    @keyframes pulseRing {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.15); }
+    }
+    .fade-panel {
+      animation: fadeUp 0.28s ease-out;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: #1e293b;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #2dd4bf;
+      border: 2px solid #020617;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(45, 212, 191, 0.5);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #2dd4bf;
+      border: 2px solid #020617;
+      cursor: pointer;
+    }
+    /* Subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #020617; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-400/30 selection:text-teal-200">
+
+  <!-- =========================================================
+       1. STICKY TOP NAVIGATION
+  ========================================================= -->
+  <header class="sticky top-0 z-50 glass-nav border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-4">
+        <!-- Brand Mark -->
+        <a href="#top" class="flex items-center gap-3 group shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-400 to-emerald-500 flex items-center justify-center text-lg shadow-lg shadow-teal-950/70 border border-teal-300/30 group-hover:scale-105 transition-transform">
+            🎙️
+          </div>
+          <div class="leading-tight">
+            <div class="flex items-center gap-2">
+              <span class="text-base sm:text-lg font-black tracking-tight text-white">Achala Dhvani</span>
+              <span class="hidden sm:inline-block px-1.5 py-0.5 rounded bg-teal-500/15 border border-teal-500/30 text-[10px] font-mono font-bold text-teal-300">CLINICAL VOICE</span>
+            </div>
+            <p class="text-[11px] text-slate-400 font-medium">by Achala Enterprises • Bengaluru</p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-6 text-xs font-bold text-slate-300">
+          <a href="#personas" class="hover:text-teal-300 transition-colors">Personas</a>
+          <a href="#sandbox" class="hover:text-teal-300 transition-colors">Live Sandbox</a>
+          <a href="#comparison" class="hover:text-teal-300 transition-colors">Why Dhvani</a>
+          <a href="#workflow" class="hover:text-teal-300 transition-colors">Hospital SOP</a>
+          <a href="#roadmap" class="hover:text-teal-300 transition-colors">Pro Roadmap</a>
+          <a href="#pricing" class="hover:text-teal-300 transition-colors">Pricing &amp; ROI</a>
+          <a href="#pilot" class="hover:text-teal-300 transition-colors">14-Day Pilot</a>
+        </nav>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center gap-2.5">
+          <a href="https://neuro-reset-app.vercel.app/?demo=dhvani" target="_blank" rel="noopener noreferrer"
+             class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-teal-400 to-emerald-400 hover:from-teal-300 hover:to-emerald-300 text-slate-950 font-black text-xs shadow-lg shadow-teal-950/60 transition-all">
+            Live App Demo ↗
+          </a>
+          <button id="mobileMenuBtn" type="button" aria-label="Toggle menu"
+                  class="lg:hidden p-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 hover:text-white">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobileMenu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-800/80 space-y-1.5 text-sm font-bold text-slate-300">
+        <a href="#personas" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-900 hover:text-teal-300">👥 Personas (Who It's Built For)</a>
+        <a href="#sandbox" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-900 hover:text-teal-300">⚡ Interactive Live Sandbox</a>
+        <a href="#comparison" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-900 hover:text-teal-300">⚖️ Why Achala Dhvani Wins</a>
+        <a href="#workflow" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-900 hover:text-teal-300">🏥 4-Station Hospital SOP</a>
+        <a href="#roadmap" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-900 hover:text-teal-300">🚀 Wave 1, 2 &amp; 3 Pro Roadmap</a>
+        <a href="#pricing" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-900 hover:text-teal-300">💰 Pricing &amp; ROI Calculator</a>
+        <a href="#pilot" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-900 hover:text-teal-300">🤝 Book 14-Day Free Pilot</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. HERO SECTION
+  ========================================================= -->
+  <section id="top" class="relative hero-glow pt-12 pb-16 sm:pt-20 sm:pb-24 border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Left Column: Positioning & Quick Persona Jump -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-500/10 border border-teal-400/30 text-xs font-bold text-teal-300">
+            <span class="w-2 h-2 rounded-full bg-teal-400 pulse-ring"></span>
+            <span>ACHALA CLINICAL NODE • LIVE ZERO-HARDWARE PWA</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-[3.4rem] font-black tracking-tight text-white leading-[1.08]">
+            Clinical Voice Translation That
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 via-emerald-400 to-cyan-300">
+              Understands Symptoms,
+            </span>
+            Not Just Words.
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+            Built in Bengaluru for <strong class="text-white">multilingual OPDs, multi-specialty hospitals, international patient desks, and Medical Value Travel Facilitators</strong>. Achala Dhvani combines live medical voice translation, cultural idiom guardrails, and one-tap bilingual WhatsApp discharge cards inside any existing browser—with <strong class="text-teal-300">zero extra hardware</strong> and <strong class="text-teal-300">zero raw audio stored</strong>.
+          </p>
+
+          <!-- Primary CTA Pair -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="https://neuro-reset-app.vercel.app/?demo=dhvani" target="_blank" rel="noopener noreferrer"
+               class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-teal-400 to-emerald-400 hover:from-teal-300 hover:to-emerald-300 text-slate-950 font-black text-sm shadow-xl shadow-teal-950/60 transition-all">
+              Launch Zero-Login Live App ↗
+            </a>
+            <a href="#sandbox"
+               class="px-5 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-bold text-sm transition-all">
+              Try Interactive Sandbox ↓
+            </a>
+            <a href="#pilot"
+               class="px-5 py-3.5 rounded-2xl bg-amber-400/10 hover:bg-amber-400/20 border border-amber-400/40 text-amber-300 font-extrabold text-sm transition-all">
+              14-Day Free Pilot
+            </a>
+          </div>
+
+          <!-- Key Clinical Trust Metrics -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+            <div class="p-3 rounded-2xl bg-slate-900/80 border border-slate-800">
+              <p class="text-lg font-black text-teal-300">₹0 CapEx</p>
+              <p class="text-[11px] text-slate-400 font-medium">Runs in Chrome / Safari</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-900/80 border border-slate-800">
+              <p class="text-lg font-black text-emerald-300">7+ Langs</p>
+              <p class="text-[11px] text-slate-400 font-medium">Arabic RTL + Indian</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-900/80 border border-slate-800">
+              <p class="text-lg font-black text-amber-300">0 Audio</p>
+              <p class="text-[11px] text-slate-400 font-medium">Stored on Servers</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-900/80 border border-slate-800">
+              <p class="text-lg font-black text-cyan-300">1-Tap</p>
+              <p class="text-[11px] text-slate-400 font-medium">WhatsApp Care Card</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Hero Workspace Preview -->
+        <div class="lg:col-span-6">
+          <div class="rounded-[2rem] bg-slate-900/95 border border-slate-700/80 shadow-2xl shadow-teal-950/50 overflow-hidden">
+            <!-- Top App Bar -->
+            <div class="px-5 py-3.5 bg-slate-950/90 border-b border-slate-800 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 text-[11px] font-mono font-bold tracking-wider text-teal-400 uppercase">
+                <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+                ACHALA DHVANI • LIVE CONSOLE PREVIEW
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-full bg-teal-950 border border-teal-500/40 text-[10px] font-bold text-teal-300">🔊 Auto-Speak ON</span>
+                <span class="hidden sm:inline-block px-2.5 py-1 rounded-full bg-slate-900 border border-slate-700 text-[10px] font-mono text-slate-400">ACHALA_DHVANI_P0</span>
+              </div>
+            </div>
+
+            <!-- Simulated App Body -->
+            <div class="p-5 space-y-4">
+              <!-- Header Row -->
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-400 to-emerald-500 flex items-center justify-center text-lg">🎙️</div>
+                  <div>
+                    <p class="text-sm font-black text-white leading-tight">Achala Dhvani</p>
+                    <p class="text-[11px] text-slate-400">Clinical Context Voice • No Hardware Required</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 bg-slate-950 border border-slate-800 rounded-xl px-3 py-1.5 text-xs font-bold">
+                  <span class="text-slate-400">EN</span>
+                  <span class="text-teal-400">↔</span>
+                  <select id="heroLangSelect" class="bg-transparent text-teal-300 outline-none cursor-pointer font-bold">
+                    <option value="ar" class="bg-slate-900">Arabic (العربية)</option>
+                    <option value="kn" class="bg-slate-900">Kannada (ಕನ್ನಡ)</option>
+                    <option value="hi" class="bg-slate-900">Hindi (हिन्दी)</option>
+                    <option value="bn" class="bg-slate-900">Bengali (বাংলা)</option>
+                    <option value="ta" class="bg-slate-900">Tamil (தமிழ்)</option>
+                    <option value="fr" class="bg-slate-900">French (Français)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Provider Bubble -->
+              <div class="rounded-2xl bg-teal-950/35 border border-teal-500/35 p-4 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="heroBubbleLabel" class="text-[10px] font-mono font-bold uppercase tracking-wider text-teal-400">PROVIDER • ENGLISH → ARABIC</span>
+                  <button id="heroPlayBtn" type="button"
+                          class="px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-teal-500/40 text-teal-300 text-xs font-extrabold transition-colors">
+                    ▶ Play Audio
+                  </button>
+                </div>
+                <p class="text-xs italic text-slate-400">
+                  "How long have you had this severe dizziness? Does the room feel like it is spinning?"
+                </p>
+                <p id="heroTranslatedText" dir="rtl" class="text-base sm:text-lg font-bold text-white leading-relaxed">
+                  منذ متى وأنت تعاني من هذا الدوار الشديد؟ هل تشعر أن الغرفة تدور من حولك؟
+                </p>
+                <!-- Amber Provider-Only Clinical Cue -->
+                <div class="rounded-xl bg-amber-500/10 border border-amber-400/35 px-3 py-2 text-[11px] text-amber-200 font-medium">
+                  <strong class="text-amber-300">🩺 Clinical Cue (Provider-Only):</strong> Distinguishes true Vertigo (spinning / vestibular) from general lightheadedness (BP / cardiac).
+                </div>
+              </div>
+
+              <!-- Patient Idiom Flag Preview -->
+              <div class="rounded-2xl bg-slate-950/80 border border-rose-500/30 p-3.5 space-y-2">
+                <div class="flex items-center justify-between text-[10px] font-mono font-bold uppercase tracking-wider">
+                  <span class="text-rose-300">⚠️ HIGH-RISK CULTURAL IDIOM GUARDRAIL</span>
+                  <span class="text-slate-500">AUTO-DETECTED</span>
+                </div>
+                <p class="text-xs text-slate-200 leading-relaxed">
+                  Patient says <span class="text-white font-bold">"Heavy chest gas since morning"</span> → Flagged as <span class="text-amber-300 font-bold">Potential Acute Cardiac Rule-Out</span> (prevents literal "acidity" mis-triage).
+                </p>
+              </div>
+
+              <!-- Quick Persona Jump Bar -->
+              <div class="pt-1 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+                <span>Tap your role below to see your exact workflow:</span>
+                <a href="#personas" class="text-teal-300 font-bold hover:underline">Explore 6 Personas →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. COMPLETE PERSONA HUB (FOR ALL 6 PERSONAS)
+  ========================================================= -->
+  <section id="personas" class="py-16 sm:py-24 border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <span class="text-xs font-mono font-bold uppercase tracking-widest text-teal-400">BUILT FOR EVERY STAKEHOLDER IN THE CARE JOURNEY</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-white mt-2 tracking-tight">
+          Who Is Achala Dhvani Built For?
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-3 leading-relaxed">
+          Select any persona below to inspect their daily bottlenecks, exact operational workflow inside Achala Dhvani, measurable impact, and recommended rollout tier.
+        </p>
+      </div>
+
+      <!-- 6 Interactive Persona Selector Buttons -->
+      <div id="personaTabs" class="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Dynamic Persona Deep-Dive Panel -->
+      <div id="personaPanel" class="mt-6 rounded-[2rem] card-surface p-6 sm:p-8 shadow-2xl fade-panel">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. INTERACTIVE LIVE EXPERIENCE SANDBOX
+  ========================================================= -->
+  <section id="sandbox" class="py-16 sm:py-24 bg-slate-950/60 border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="max-w-3xl">
+          <span class="text-xs font-mono font-bold uppercase tracking-widest text-emerald-400">INTERACTIVE BROWSER SANDBOX</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-white mt-2 tracking-tight">
+            Test Achala Dhvani Live — Right on This Page
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-2.5 leading-relaxed">
+            Switch languages globally and test the Live P0 Clinical Translator, Wave 1 Pro Dosage-Lock Pictogram Card, and Wave 2 Silent ICU / Department QR Handoff with live spoken voice playback.
+          </p>
+        </div>
+
+        <!-- Global Sandbox Language Selector -->
+        <div class="flex flex-wrap items-center gap-2.5 bg-slate-900 border border-slate-700 rounded-2xl p-2.5 self-start lg:self-auto">
+          <span class="text-[11px] font-mono uppercase font-bold text-slate-400 pl-1">Patient Language:</span>
+          <select id="sandboxLangSelect"
+                  class="bg-slate-950 border border-teal-500/40 text-teal-300 font-bold text-xs rounded-xl px-3 py-2 outline-none cursor-pointer">
+            <option value="ar">Arabic (العربية — RTL)</option>
+            <option value="kn">Kannada (ಕನ್ನಡ)</option>
+            <option value="hi">Hindi (हिन्दी)</option>
+            <option value="bn">Bengali (বাংলা)</option>
+            <option value="ta">Tamil (தமிழ்)</option>
+            <option value="fr">French (Français)</option>
+          </select>
+          <button id="stopGlobalAudioBtn" type="button"
+                  class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-rose-500/20 border border-slate-700 hover:border-rose-400/50 text-slate-300 hover:text-rose-200 text-xs font-bold transition-colors">
+            ⏹ Stop Audio
+          </button>
+        </div>
+      </div>
+
+      <!-- Sandbox Mode Tabs -->
+      <div class="mt-7 flex flex-wrap gap-2.5">
+        <button type="button" data-sandbox-tab="voice" class="sandbox-tab active px-4 py-2.5 rounded-xl border border-slate-700 bg-slate-900 text-xs sm:text-sm font-extrabold text-slate-300 transition-all">
+          🎙️ Live Voice &amp; Idiom Guardrails <span class="ml-1 text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">LIVE P0</span>
+        </button>
+        <button type="button" data-sandbox-tab="dosage" class="sandbox-tab px-4 py-2.5 rounded-xl border border-slate-700 bg-slate-900 text-xs sm:text-sm font-extrabold text-slate-300 transition-all">
+          💊 Dosage-Lock Pictogram Card <span class="ml-1 text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300">WAVE 1 PRO</span>
+        </button>
+        <button type="button" data-sandbox-tab="icu" class="sandbox-tab px-4 py-2.5 rounded-xl border border-slate-700 bg-slate-900 text-xs sm:text-sm font-extrabold text-slate-300 transition-all">
+          🛏️ Silent ICU Board &amp; Dept QR <span class="ml-1 text-[10px] font-mono px-1.5 py-0.5 rounded bg-indigo-400/20 text-indigo-300">WAVE 2 PREVIEW</span>
+        </button>
+      </div>
+
+      <!-- Sandbox Views Container -->
+      <div class="mt-5 rounded-[2rem] card-surface p-5 sm:p-7 shadow-2xl">
+
+        <!-- SANDBOX TAB 1: LIVE VOICE & IDIOMS -->
+        <div id="sandbox-voice" class="sandbox-view space-y-5 fade-panel">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400">INSTANT CLINICAL DEMOS:</span>
+              <button type="button" data-scenario="vertigo" class="scenario-btn px-3 py-1.5 rounded-xl bg-teal-500/20 border border-teal-400 text-teal-200 text-xs font-bold transition-all">
+                ⚡ Dizziness / Vertigo
+              </button>
+              <button type="button" data-scenario="chest" class="scenario-btn px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 hover:border-amber-400/60 text-xs font-bold transition-all">
+                ⚡ Chest Tightness (Patient Idiom)
+              </button>
+              <button type="button" data-scenario="postop" class="scenario-btn px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 hover:border-teal-400/60 text-xs font-bold transition-all">
+                ⚡ Post-Op Medicine Plan
+              </button>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="openTakeawayPreviewBtn" type="button"
+                      class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs shadow transition-colors">
+                📋 Preview WhatsApp Takeaway
+              </button>
+              <button id="clearTranscriptBtn" type="button"
+                      class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-400 hover:text-white text-xs font-bold">
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <!-- Transcript Area -->
+          <div id="voiceTranscriptArea" class="space-y-3 min-h-[220px] bg-slate-950/75 border border-slate-800 rounded-2xl p-4 sm:p-5">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- WhatsApp Takeaway Inline Preview (Toggleable) -->
+          <div id="takeawayPreviewBox" class="hidden rounded-2xl bg-emerald-950/35 border border-emerald-500/40 p-4 sm:p-5 space-y-3 fade-panel">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="text-xs font-mono font-bold uppercase tracking-wider text-emerald-300">BILINGUAL PATIENT TAKEAWAY &amp; EHR OUTPUT</p>
+                <p class="text-[11px] text-slate-400">Ready to paste into Hospital HMS/EHR or send straight to the patient's WhatsApp.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="copyTakeawayBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-bold text-white hover:border-teal-400">
+                  📋 Copy Text
+                </button>
+                <button id="shareTakeawayWaBtn" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 text-xs font-black hover:bg-emerald-400">
+                  📲 Open in WhatsApp
+                </button>
+              </div>
+            </div>
+            <pre id="takeawayPreviewText" class="whitespace-pre-wrap text-xs font-mono text-emerald-100 bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 leading-relaxed"></pre>
+          </div>
+        </div>
+
+        <!-- SANDBOX TAB 2: WAVE 1 PRO DOSAGE-LOCK PICTOGRAM CARD -->
+        <div id="sandbox-dosage" class="sandbox-view hidden space-y-5 fade-panel">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-400">HOSPITAL DISCHARGE PRESETS:</span>
+              <button type="button" data-preset="anemia" class="preset-btn px-3 py-1.5 rounded-xl bg-teal-500/20 border border-teal-400 text-teal-200 text-xs font-bold">
+                🩸 Anemia &amp; Thyroid (Blocker Shield)
+              </button>
+              <button type="button" data-preset="postop" class="preset-btn px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 text-xs font-bold">
+                🏥 Post-Op Surgical Discharge
+              </button>
+              <button type="button" data-preset="cardiac" class="preset-btn px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 text-xs font-bold">
+                ❤️ Cardiac &amp; Diabetes Follow-Up
+              </button>
+            </div>
+            <button id="playFullPassportBtn" type="button"
+                    class="px-4 py-2 rounded-xl bg-teal-400 hover:bg-teal-300 text-slate-950 font-black text-xs transition-colors">
+              🔊 Play Full Calm Audio Briefing
+            </button>
+          </div>
+
+          <!-- White Print-Ready Patient Care Passport -->
+          <div id="dosagePassportCard" class="bg-white text-slate-900 rounded-3xl border-2 border-teal-500/50 shadow-2xl overflow-hidden">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- SANDBOX TAB 3: WAVE 2 SILENT ICU & ZERO-PII QR HANDOFF -->
+        <div id="sandbox-icu" class="sandbox-view hidden space-y-6 fade-panel">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Left: Silent ICU Non-Verbal Patient Board -->
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-indigo-300">WAVE 2 • VOICELESS / INTUBATED / STROKE / ONCOLOGY WARDS</span>
+                  <h3 class="text-base font-black text-white mt-0.5">Silent Bedside Visual Symptom Board</h3>
+                  <p class="text-xs text-slate-400">Patient taps a native tile → Achala Dhvani speaks an urgent English alert aloud to the nurse.</p>
+                </div>
+              </div>
+              <div id="icuTilesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                <!-- Populated by JS -->
+              </div>
+              <div class="rounded-2xl bg-slate-950/90 border border-slate-800 p-4">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-teal-400">🔔 NURSE STATION LIVE VOICE LOG</span>
+                  <button id="clearNurseLogBtn" type="button" class="text-[11px] text-slate-500 hover:text-slate-300 font-bold">Clear Log</button>
+                </div>
+                <div id="nurseLogList" class="space-y-1.5 text-xs text-slate-300">
+                  <p class="text-slate-500 italic">Tap any bedside tile above to hear the spoken English nurse alert...</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Zero-PII Department Handoff QR -->
+            <div class="lg:col-span-5 rounded-2xl bg-slate-950/85 border border-slate-800 p-5 space-y-4">
+              <div>
+                <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-teal-400">WAVE 2 • ZERO-PII SESSION TOKEN</span>
+                <h3 class="text-base font-black text-white mt-0.5">Hospital Department Handoff QR</h3>
+                <p class="text-xs text-slate-400 mt-1">
+                  Carries <strong class="text-white">only</strong> language, audio preference &amp; allergy flags (zero patient name or phone). Tap a station to simulate scanning token <span class="font-mono text-teal-300">ADH-4829</span>:
+                </p>
+              </div>
+              <div class="grid grid-cols-2 gap-2" id="deptButtons">
+                <button type="button" data-dept="desk" class="dept-btn px-3 py-2 rounded-xl bg-teal-500/20 border border-teal-400 text-teal-200 text-xs font-bold">🏢 Front Desk</button>
+                <button type="button" data-dept="radiology" class="dept-btn px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 text-xs font-bold">☢️ Radiology / CT</button>
+                <button type="button" data-dept="lab" class="dept-btn px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 text-xs font-bold">🧪 Diagnostics Lab</button>
+                <button type="button" data-dept="pharmacy" class="dept-btn px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 text-xs font-bold">💊 Pharmacy</button>
+              </div>
+              <div id="deptPhraseBox" class="rounded-xl bg-slate-900 border border-slate-800 p-4 space-y-2.5">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. WHY ACHALA DHVANI WINS (COMPARISON MATRIX)
+  ========================================================= -->
+  <section id="comparison" class="py-16 sm:py-24 border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <span class="text-xs font-mono font-bold uppercase tracking-widest text-teal-400">COMPETITIVE EDGE</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-white mt-2 tracking-tight">
+          Why Hospitals Switch from Generic Apps &amp; Ad-Hoc Interpreters
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-3">
+          Word-for-word translation misses life-critical clinical context, while hardware interpreter carts and single-language hires drain hospital budgets.
+        </p>
+      </div>
+
+      <div class="mt-8 overflow-x-auto rounded-3xl border border-slate-800 bg-slate-900/60 shadow-2xl">
+        <table class="w-full text-left border-collapse min-w-[720px]">
+          <thead>
+            <tr class="border-b border-slate-800 bg-slate-950/90 text-xs font-mono uppercase tracking-wider">
+              <th class="py-4 px-5 text-slate-400">Clinical Capability</th>
+              <th class="py-4 px-5 text-teal-300 bg-teal-500/10 border-x border-teal-500/20">Achala Dhvani (Zero-Hardware PWA)</th>
+              <th class="py-4 px-5 text-slate-400">Google Translate / Generic Apps</th>
+              <th class="py-4 px-5 text-slate-400">Human Interpreters / VRI Carts</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/80 text-sm">
+            <tr>
+              <td class="py-4 px-5 font-bold text-white">Cultural Idiom Guardrails</td>
+              <td class="py-4 px-5 bg-teal-500/5 border-x border-teal-500/15 text-emerald-300 font-semibold">✓ Auto-flags idioms like "heavy chest gas" &amp; vertigo nuances</td>
+              <td class="py-4 px-5 text-slate-400">✗ Literal word-for-word translation (misses cardiac/triage risk)</td>
+              <td class="py-4 px-5 text-slate-300">~ Varies by individual interpreter training</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-5 font-bold text-white">Post-Discharge Clarity</td>
+              <td class="py-4 px-5 bg-teal-500/5 border-x border-teal-500/15 text-emerald-300 font-semibold">✓ 1-Tap Bilingual WhatsApp Card + Dosage-Lock Pictograms</td>
+              <td class="py-4 px-5 text-slate-400">✗ Ephemeral text; patients forget dosing once home</td>
+              <td class="py-4 px-5 text-slate-400">✗ Verbal only; no structured WhatsApp takeaway</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-5 font-bold text-white">Hardware &amp; IT Setup</td>
+              <td class="py-4 px-5 bg-teal-500/5 border-x border-teal-500/15 text-emerald-300 font-semibold">✓ ₹0 CapEx — opens in any phone, tablet, or OPD browser</td>
+              <td class="py-4 px-5 text-slate-300">✓ Browser / App</td>
+              <td class="py-4 px-5 text-rose-300">✗ ₹1.5L–₹3L VRI carts or scheduling delays</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-5 font-bold text-white">Monthly Cost (Multi-Language)</td>
+              <td class="py-4 px-5 bg-teal-500/5 border-x border-teal-500/15 text-emerald-300 font-semibold">✓ ₹2,499–₹9,999/mo across 7+ languages 24/7</td>
+              <td class="py-4 px-5 text-slate-300">Free (consumer privacy &amp; hallucination risks)</td>
+              <td class="py-4 px-5 text-rose-300">✗ ₹25k–₹45k/mo per single language (or ₹1.5k–₹3.5k/visit)</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-5 font-bold text-white">Patient Audio Privacy</td>
+              <td class="py-4 px-5 bg-teal-500/5 border-x border-teal-500/15 text-emerald-300 font-semibold">✓ Browser-only processing; zero raw audio stored; 1-tap Clear</td>
+              <td class="py-4 px-5 text-slate-400">✗ Consumer cloud logging &amp; unclear clinical governance</td>
+              <td class="py-4 px-5 text-slate-300">✓ Human NDA (hard to audit across shifts)</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-5 font-bold text-white">Voiceless / ICU &amp; Noisy ERs</td>
+              <td class="py-4 px-5 bg-teal-500/5 border-x border-teal-500/15 text-emerald-300 font-semibold">✓ Typed noise-proof fallback + Wave 2 Silent ICU Board</td>
+              <td class="py-4 px-5 text-slate-400">✗ Struggles in noisy ERs; unusable if patient cannot speak</td>
+              <td class="py-4 px-5 text-slate-400">✗ Unavailable on-demand at 2 AM in ICU</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. DAILY HOSPITAL 4-STATION SOP
+  ========================================================= -->
+  <section id="workflow" class="py-16 sm:py-24 bg-slate-950/60 border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <span class="text-xs font-mono font-bold uppercase tracking-widest text-teal-400">ZERO-FRICTION DAILY OPERATIONS</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-white mt-2 tracking-tight">
+          How Clinics &amp; Hospitals Operate Achala Dhvani Every Shift
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-3">
+          Deploys alongside your existing HMS/EHR in under 5 minutes—zero IT overhaul required to start a pilot.
+        </p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="rounded-3xl card-surface p-6 space-y-3 relative">
+          <div class="flex items-center justify-between">
+            <span class="w-10 h-10 rounded-xl bg-teal-500/15 border border-teal-400/30 text-teal-300 font-mono font-black flex items-center justify-center">01</span>
+            <span class="text-[11px] font-mono text-slate-400">Reception PC / Phone</span>
+          </div>
+          <h3 class="text-lg font-black text-white">Front Desk &amp; International Help Desk</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Staff open the bookmarked <span class="font-mono text-teal-300">Achala Dhvani</span> tab, pick the patient's language, and handle registration, consent orientation, and fee estimates via voice or typed bar.
+          </p>
+          <p class="text-[11px] font-bold text-emerald-300 pt-2 border-t border-slate-800">
+            Impact: Clears lobby bottlenecks without calling paid hourly interpreters.
+          </p>
+        </div>
+
+        <div class="rounded-3xl card-surface p-6 space-y-3 relative">
+          <div class="flex items-center justify-between">
+            <span class="w-10 h-10 rounded-xl bg-teal-500/15 border border-teal-400/30 text-teal-300 font-mono font-black flex items-center justify-center">02</span>
+            <span class="text-[11px] font-mono text-slate-400">OPD PC / Tablet</span>
+          </div>
+          <h3 class="text-lg font-black text-white">Triage Nurse &amp; OPD Exam Room</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Clinician runs live bidirectional history-taking, hears crisp spoken playback for elderly patients, and monitors amber <strong class="text-amber-300">Clinical Cue</strong> alerts for high-risk cultural idioms.
+          </p>
+          <p class="text-[11px] font-bold text-emerald-300 pt-2 border-t border-slate-800">
+            Impact: Prevents mis-triage and stops pulling bilingual nurses off other wards.
+          </p>
+        </div>
+
+        <div class="rounded-3xl card-surface p-6 space-y-3 relative">
+          <div class="flex items-center justify-between">
+            <span class="w-10 h-10 rounded-xl bg-amber-400/15 border border-amber-400/30 text-amber-300 font-mono font-black flex items-center justify-center">03</span>
+            <span class="text-[11px] font-mono text-slate-400">Counter Tablet / Phone</span>
+          </div>
+          <h3 class="text-lg font-black text-white">Pharmacy &amp; Discharge Desk</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Logs final medicine timing, food spacing, and emergency warning signs → taps <strong class="text-white">📋 Patient Takeaway</strong> → sends the bilingual card straight to the patient or attendant's WhatsApp.
+          </p>
+          <p class="text-[11px] font-bold text-emerald-300 pt-2 border-t border-slate-800">
+            Impact: Slashes post-discharge dosage mistakes &amp; repeat help-desk calls.
+          </p>
+        </div>
+
+        <div class="rounded-3xl card-surface p-6 space-y-3 relative">
+          <div class="flex items-center justify-between">
+            <span class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-mono font-black flex items-center justify-center">04</span>
+            <span class="text-[11px] font-mono text-slate-400">Same Device</span>
+          </div>
+          <h3 class="text-lg font-black text-white">EHR Copy &amp; Privacy Turnover</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Clinician clicks <strong class="text-white">📋 Copy Text</strong> to paste the structured English summary into any existing HMS/EHR, then taps <strong class="text-white">Clear</strong> before calling the next token number.
+          </p>
+          <p class="text-[11px] font-bold text-emerald-300 pt-2 border-t border-slate-800">
+            Impact: Zero patient data bleed; zero raw audio stored on servers.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. COMPLETE PRODUCT ROADMAP (LIVE P0 → WAVE 1, 2, 3)
+  ========================================================= -->
+  <section id="roadmap" class="py-16 sm:py-24 border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="max-w-3xl">
+          <span class="text-xs font-mono font-bold uppercase tracking-widest text-amber-400">CATEGORY-DEFINING PRO &amp; ENTERPRISE ROADMAP</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-white mt-2 tracking-tight">
+            From Live P0 to Hospital-Wide Clinical Intelligence
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-3">
+            Designed in modular waves—keeping clinicians firmly in control of diagnosis and prescribing while solving comprehension, non-verbal care, and NABH communication audits.
+          </p>
+        </div>
+
+        <!-- Wave Filter Pills -->
+        <div class="flex flex-wrap gap-2" id="waveFilterGroup">
+          <button type="button" data-wave="all" class="wave-pill active px-3.5 py-2 rounded-xl border border-slate-700 text-xs font-extrabold transition-all">All Waves (9)</button>
+          <button type="button" data-wave="p0" class="wave-pill px-3.5 py-2 rounded-xl border border-slate-700 bg-slate-900 text-slate-300 text-xs font-extrabold transition-all">Live P0</button>
+          <button type="button" data-wave="w1" class="wave-pill px-3.5 py-2 rounded-xl border border-slate-700 bg-slate-900 text-slate-300 text-xs font-extrabold transition-all">Wave 1 Pro</button>
+          <button type="button" data-wave="w2" class="wave-pill px-3.5 py-2 rounded-xl border border-slate-700 bg-slate-900 text-slate-300 text-xs font-extrabold transition-all">Wave 2 Moat</button>
+          <button type="button" data-wave="w3" class="wave-pill px-3.5 py-2 rounded-xl border border-slate-700 bg-slate-900 text-slate-300 text-xs font-extrabold transition-all">Wave 3 Enterprise</button>
+        </div>
+      </div>
+
+      <div id="roadmapGrid" class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       8. TRANSPARENT PRICING & INTERACTIVE ROI CALCULATOR
+  ========================================================= -->
+  <section id="pricing" class="py-16 sm:py-24 bg-slate-950/60 border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <span class="text-xs font-mono font-bold uppercase tracking-widest text-teal-400">TRANSPARENT B2B SAAS PRICING</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-white mt-2 tracking-tight">
+            Hardware-Free Plans Built Around Shared Hospital Desks
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-2.5">
+            Licensed per active workstation/desk—not per individual doctor—so nurses, coordinators, and rotating clinicians share seamlessly. All prices exclude 18% GST.
+          </p>
+        </div>
+
+        <!-- Billing Cycle Switch -->
+        <div class="inline-flex items-center p-1.5 rounded-2xl bg-slate-900 border border-slate-700 self-start">
+          <button id="billMonthlyBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-black bg-teal-400 text-slate-950 transition-all">
+            Monthly Billing
+          </button>
+          <button id="billAnnualBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-black text-slate-400 hover:text-white transition-all">
+            Annual (2 Months Free + ₹0 Setup)
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 Pricing Tiers -->
+      <div class="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Tier 1: Clinic Starter -->
+        <div class="rounded-[2rem] card-surface p-7 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold uppercase tracking-wider text-slate-400">CLINIC STARTER</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-800 text-[10px] font-bold text-slate-300">Clinics &amp; Boutique MVTFs</span>
+            </div>
+            <div>
+              <div class="flex items-baseline gap-1.5">
+                <span id="priceStarter" class="text-4xl font-black text-white">₹2,499</span>
+                <span id="periodStarter" class="text-xs font-bold text-slate-400">/ month + GST</span>
+              </div>
+              <p id="subStarter" class="text-xs text-teal-300 font-semibold mt-1">Or ₹24,990/year (2 months free)</p>
+            </div>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300 pt-2 border-t border-slate-800">
+              <li class="flex gap-2"><span class="text-teal-400 font-black">✓</span> Up to <strong>2 active desks / devices</strong></li>
+              <li class="flex gap-2"><span class="text-teal-400 font-black">✓</span> All 7 core languages (Arabic, Bengali, French, Kannada, Hindi, Tamil ↔ English)</li>
+              <li class="flex gap-2"><span class="text-teal-400 font-black">✓</span> Cultural idiom guardrails &amp; spoken audio playback</li>
+              <li class="flex gap-2"><span class="text-teal-400 font-black">✓</span> 1-tap bilingual WhatsApp Patient Takeaway cards</li>
+              <li class="flex gap-2"><span class="text-teal-400 font-black">✓</span> <strong>250 pooled consultation mins/mo</strong> (₹6/min overage)</li>
+            </ul>
+          </div>
+          <a href="#pilot" data-plan="Clinic Starter (₹2,499/mo)" class="plan-select-btn block text-center py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-extrabold text-xs transition-colors">
+            Start 14-Day Free Pilot →
+          </a>
+        </div>
+
+        <!-- Tier 2: Hospital Desk Pro (Highlighted) -->
+        <div class="rounded-[2rem] bg-gradient-to-b from-teal-950/60 via-slate-900 to-slate-900 border-2 border-teal-400/70 p-7 flex flex-col justify-between space-y-6 shadow-2xl shadow-teal-950/50 relative">
+          <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-gradient-to-r from-teal-400 to-emerald-400 text-slate-950 text-[10px] font-black uppercase tracking-wider shadow">
+            MOST POPULAR • HOSPITAL CORE
+          </span>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold uppercase tracking-wider text-teal-300">HOSPITAL DESK PRO</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-teal-500/20 text-[10px] font-bold text-teal-200">Hospitals &amp; Int'l Desks</span>
+            </div>
+            <div>
+              <div class="flex items-baseline gap-1.5">
+                <span id="pricePro" class="text-4xl font-black text-white">₹9,999</span>
+                <span id="periodPro" class="text-xs font-bold text-slate-400">/ month + GST</span>
+              </div>
+              <p id="subPro" class="text-xs text-amber-300 font-semibold mt-1">+ ₹4,999 one-time setup &amp; staff training (waived on annual)</p>
+            </div>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200 pt-2 border-t border-teal-500/20">
+              <li class="flex gap-2"><span class="text-teal-400 font-black">✓</span> Up to <strong>10 OPD rooms / international desks</strong></li>
+              <li class="flex gap-2"><span class="text-teal-400 font-black">✓</span> <strong>Custom hospital / agency branding</strong> on WhatsApp cards</li>
+              <li class="flex gap-2"><span class="text-teal-400 font-black">✓</span> Priority custom languages (Swahili, Russian, Malayalam, Telugu)</li>
+              <li class="flex gap-2"><span class="text-teal-400 font-black">✓</span> Wave 1 <strong>Dosage-Lock Pictogram Card</strong> &amp; Cultural Shields</li>
+              <li class="flex gap-2"><span class="text-teal-400 font-black">✓</span> <strong>1,500 pooled consultation mins/mo</strong> (₹5/min overage)</li>
+            </ul>
+          </div>
+          <a href="#pilot" data-plan="Hospital Desk Pro (₹9,999/mo)" class="plan-select-btn block text-center py-3.5 rounded-xl bg-gradient-to-r from-teal-400 to-emerald-400 hover:from-teal-300 hover:to-emerald-300 text-slate-950 font-black text-xs shadow-lg transition-all">
+            Claim 14-Day Pilot + Founding Rate →
+          </a>
+        </div>
+
+        <!-- Tier 3: Enterprise Clinical Node -->
+        <div class="rounded-[2rem] card-surface p-7 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold uppercase tracking-wider text-indigo-300">ENTERPRISE CLINICAL NODE</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-[10px] font-bold text-indigo-200">25+ Desks / Chains</span>
+            </div>
+            <div>
+              <div class="flex items-baseline gap-1.5">
+                <span id="priceEnterprise" class="text-4xl font-black text-white">₹24,999+</span>
+                <span id="periodEnterprise" class="text-xs font-bold text-slate-400">/ month + GST</span>
+              </div>
+              <p id="subEnterprise" class="text-xs text-slate-400 font-semibold mt-1">Annual contract + custom EHR / ABDM integration</p>
+            </div>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300 pt-2 border-t border-slate-800">
+              <li class="flex gap-2"><span class="text-indigo-400 font-black">✓</span> <strong>Unlimited desks</strong> across wards, ICU, lab &amp; pharmacy</li>
+              <li class="flex gap-2"><span class="text-indigo-400 font-black">✓</span> <strong>5,000 pooled mins/mo</strong> (₹4/min overage) + Priority SLA</li>
+              <li class="flex gap-2"><span class="text-indigo-400 font-black">✓</span> Wave 2 &amp; 3: Silent ICU, Dept QR, Specialty Code-Mix &amp; NABH Audit Logs</li>
+              <li class="flex gap-2"><span class="text-indigo-400 font-black">✓</span> Direct HMS / EHR / ABDM summary export integration</li>
+              <li class="flex gap-2"><span class="text-indigo-400 font-black">✓</span> Optional Achala Clinical Node suite bundle</li>
+            </ul>
+          </div>
+          <a href="#pilot" data-plan="Enterprise Clinical Node (₹24,999+/mo)" class="plan-select-btn block text-center py-3.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/40 text-indigo-200 font-extrabold text-xs transition-colors">
+            Request Enterprise Briefing →
+          </a>
+        </div>
+      </div>
+
+      <!-- Founding Bengaluru Partner Banner -->
+      <div class="mt-6 rounded-3xl bg-gradient-to-r from-amber-500/15 via-slate-900 to-teal-500/15 border border-amber-400/35 p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div>
+          <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-amber-300">LIMITED LAUNCH OFFER • FIRST 10 BENGALURU PARTNERS</span>
+          <h3 class="text-base sm:text-lg font-black text-white mt-0.5">
+            14-Day Controlled Desk Pilot (₹0, up to 50 Consults) + 20% Off Year 1
+          </h3>
+          <p class="text-xs text-slate-300 mt-1">
+            Test live on one international desk or OPD room with zero IT changes. Convert within 14 days to lock <strong>₹7,999/month</strong> on Hospital Desk Pro for Year 1.
+          </p>
+        </div>
+        <a href="#pilot" class="shrink-0 px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs transition-colors">
+          Reserve Pilot Slot →
+        </a>
+      </div>
+
+      <!-- Interactive Hospital Savings & ROI Calculator -->
+      <div class="mt-10 rounded-[2rem] card-surface p-6 sm:p-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 space-y-5">
+            <div>
+              <span class="text-xs font-mono font-bold uppercase tracking-widest text-emerald-400">INTERACTIVE HOSPITAL ROI CALCULATOR</span>
+              <h3 class="text-2xl font-black text-white mt-1">Calculate Your Monthly Interpreter Savings</h3>
+              <p class="text-xs text-slate-400 mt-1">
+                Slide to match your clinic or hospital's current ad-hoc interpreter visits and desk count.
+              </p>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1.5">
+                  <span class="text-slate-300">External / Ad-Hoc Interpreter Visits per Month</span>
+                  <span id="roiVisitsVal" class="font-mono text-teal-300">12 visits</span>
+                </div>
+                <input id="roiVisitsSlider" type="range" min="2" max="60" value="12" class="w-full" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1.5">
+                  <span class="text-slate-300">Average Cost per Interpreter Visit (₹)</span>
+                  <span id="roiVisitCostVal" class="font-mono text-teal-300">₹2,500</span>
+                </div>
+                <input id="roiVisitCostSlider" type="range" min="1500" max="4000" step="250" value="2500" class="w-full" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1.5">
+                  <span class="text-slate-300">Active OPD Rooms / Help Desks Needed</span>
+                  <span id="roiDesksVal" class="font-mono text-teal-300">6 desks</span>
+                </div>
+                <input id="roiDesksSlider" type="range" min="1" max="30" value="6" class="w-full" />
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-slate-950/90 border border-slate-800">
+              <p class="text-[11px] font-mono uppercase text-slate-400">Current Interpreter Spend</p>
+              <p id="roiCurrentSpend" class="text-2xl sm:text-3xl font-black text-rose-300 mt-1">₹30,000</p>
+              <p class="text-[11px] text-slate-500 mt-1">Per month (excluding scheduling delays)</p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-slate-950/90 border border-teal-500/35">
+              <p class="text-[11px] font-mono uppercase text-teal-400">Recommended Plan</p>
+              <p id="roiPlanCost" class="text-2xl sm:text-3xl font-black text-white mt-1">₹9,999</p>
+              <p id="roiPlanName" class="text-[11px] text-teal-300 font-bold mt-1">Hospital Desk Pro (up to 10 desks)</p>
+            </div>
+
+            <div class="sm:col-span-2 p-5 rounded-2xl bg-gradient-to-r from-emerald-500/15 to-teal-500/10 border border-emerald-400/40 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <p class="text-[11px] font-mono uppercase font-bold text-emerald-300">ESTIMATED NET SAVINGS WITH ACHALA DHVANI</p>
+                <p id="roiAnnualSavings" class="text-3xl font-black text-emerald-300 mt-0.5">₹2,40,012 / year</p>
+                <p id="roiMonthlySavings" class="text-xs text-slate-200 mt-0.5">Saves ₹20,001 every month • Plus 24/7 multilingual coverage</p>
+              </div>
+              <a href="#pilot" class="px-4 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black text-xs transition-colors">
+                Lock This Savings →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       9. CLINICAL GOVERNANCE & FAQ ACCORDION
+  ========================================================= -->
+  <section id="faq" class="py-16 sm:py-24 border-b border-slate-800/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="text-xs font-mono font-bold uppercase tracking-widest text-teal-400">CLINICAL SAFETY, PRIVACY &amp; DEPLOYMENT</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-white mt-2 tracking-tight">
+          Questions Hospital Directors &amp; Clinicians Ask
+        </h2>
+      </div>
+
+      <div id="faqList" class="mt-10 space-y-3">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       10. REQUEST 14-DAY PILOT FORM & FOOTER
+  ========================================================= -->
+  <section id="pilot" class="py-16 sm:py-24 bg-gradient-to-b from-slate-950 via-teal-950/20 to-slate-950">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-[2.25rem] card-surface p-6 sm:p-10 shadow-2xl border border-teal-500/30">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full bg-teal-500/15 border border-teal-400/30 text-[10px] font-mono font-bold uppercase tracking-widest text-teal-300">
+              START IN 5 MINUTES • ZERO IT FRICTION
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-black text-white leading-tight">
+              Book Your 14-Day Controlled Desk Pilot
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Test Achala Dhvani live on one international patient desk, polyclinic OPD, or discharge counter (up to 50 consultations, ₹0 cost). We onboard your team directly in Bengaluru or over a 15-minute video walkthrough.
+            </p>
+            <div class="space-y-2.5 pt-2 text-xs text-slate-300">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-700 flex items-center justify-center">📞</span>
+                <a href="tel:+917676206966" class="font-bold text-white hover:text-teal-300">+91 76762 06966</a>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-700 flex items-center justify-center">✉️</span>
+                <a href="mailto:director@achalaenterprises.in" class="font-bold text-white hover:text-teal-300">director@achalaenterprises.in</a>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-700 flex items-center justify-center">🌐</span>
+                <a href="https://www.achalaenterprises.in" target="_blank" rel="noopener noreferrer" class="font-bold text-teal-300 hover:underline">www.achalaenterprises.in</a>
+              </div>
+            </div>
+          </div>
+
+          <form id="pilotForm" class="lg:col-span-7 space-y-3.5 bg-slate-950/80 border border-slate-800 rounded-2xl p-5 sm:p-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Your Name *</label>
+                <input id="pName" type="text" required placeholder="Dr. / Mr. / Ms. Name"
+                       class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-teal-400 text-xs sm:text-sm text-white outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Your Role / Persona *</label>
+                <select id="pRole" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-teal-400 text-xs sm:text-sm text-white outline-none">
+                  <option value="Hospital Director / Administrator">Hospital Director / Administrator</option>
+                  <option value="Doctor / OPD Clinician">Doctor / OPD Clinician</option>
+                  <option value="Nurse / Triage / ICU Head">Nurse / Triage / ICU Head</option>
+                  <option value="International Patient Coordinator / MVTF">International Patient Coordinator / MVTF</option>
+                  <option value="Pharmacy / Discharge Desk Lead">Pharmacy / Discharge Desk Lead</option>
+                  <option value="NABH Consultant / Channel Partner">NABH Consultant / Channel Partner</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Hospital / Clinic / Agency *</label>
+                <input id="pOrg" type="text" required placeholder="e.g. City Multi-Specialty Hospital, Bengaluru"
+                       class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-teal-400 text-xs sm:text-sm text-white outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Interested Plan</label>
+                <select id="pPlan" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-teal-400 text-xs sm:text-sm text-white outline-none">
+                  <option value="14-Day Free Controlled Pilot">14-Day Free Controlled Pilot (50 consults)</option>
+                  <option value="Clinic Starter (₹2,499/mo)">Clinic Starter (₹2,499/mo)</option>
+                  <option value="Hospital Desk Pro (₹9,999/mo)">Hospital Desk Pro (₹9,999/mo)</option>
+                  <option value="Enterprise Clinical Node (₹24,999+/mo)">Enterprise Clinical Node (₹24,999+/mo)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Top Patient Languages Needed</label>
+              <input id="pLangs" type="text" placeholder="e.g. Arabic, Bengali, Kannada, Hindi, Tamil, Swahili..."
+                     class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-teal-400 text-xs sm:text-sm text-white outline-none" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <button type="submit"
+                      class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-black text-xs sm:text-sm shadow-lg transition-all">
+                📲 Send Pilot Request on WhatsApp →
+              </button>
+              <button id="pilotEmailBtn" type="button"
+                      class="w-full py-3.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-xs sm:text-sm transition-colors">
+                ✉️ Send via Email Instead
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOOTER (ALIGNED MADE IN INDIA + ACHALA ENTERPRISES)
+  ========================================================= -->
+  <footer class="border-t border-slate-800/80 bg-slate-950 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <!-- Brand & Made in India Pill -->
+        <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-700 text-xs font-bold text-slate-200">
+            <svg class="w-4 h-3 rounded-[2px] shrink-0" viewBox="0 0 24 16" aria-hidden="true">
+              <rect width="24" height="5.33" fill="#FF9933" />
+              <rect y="5.33" width="24" height="5.34" fill="#FFFFFF" />
+              <rect y="10.67" width="24" height="5.33" fill="#138808" />
+              <circle cx="12" cy="8" r="1.9" fill="none" stroke="#000080" stroke-width="0.7" />
+            </svg>
+            Made in India, Bengaluru
+          </span>
+          <span class="text-xs font-bold text-white">Achala Enterprises</span>
+          <span class="text-slate-600 hidden sm:inline">•</span>
+          <a href="https://www.achalaenterprises.in" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-teal-300 hover:underline">www.achalaenterprises.in</a>
+        </div>
+
+        <!-- Direct Contact Line -->
+        <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-slate-400">
+          <a href="mailto:director@achalaenterprises.in" class="hover:text-teal-300 font-medium">director@achalaenterprises.in</a>
+          <span>•</span>
+          <a href="tel:+917676206966" class="hover:text-teal-300 font-medium">+91 76762 06966</a>
+        </div>
+      </div>
+
+      <!-- Achala Clinical & Wellbeing Suite Strip -->
+      <div class="pt-5 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500">
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <span class="font-mono uppercase tracking-wider text-slate-400">Achala Ecosystem:</span>
+          <a href="https://neuro-reset-app.vercel.app/?demo=dhvani" target="_blank" rel="noopener noreferrer" class="px-2.5 py-0.5 rounded-md bg-teal-500/10 border border-teal-500/30 text-teal-300 font-bold">Achala Dhvani (Clinical Voice)</a>
+          <a href="https://neuro-reset-app.vercel.app/?demo=kitchen" target="_blank" rel="noopener noreferrer" class="px-2.5 py-0.5 rounded-md bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300">Achala AnnaSankalpa</a>
+          <a href="https://neuro-reset-app.vercel.app/?pilot=samyoga" target="_blank" rel="noopener noreferrer" class="px-2.5 py-0.5 rounded-md bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300">Achala Samyoga</a>
+        </div>
+        <p class="text-center sm:text-right">
+          Clinical Safety Note: Achala Dhvani assists clinical communication; critical dosages &amp; surgical consent must be confirmed by a qualified clinician.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       INTERACTIVE APPLICATION LOGIC (VANILLA JS)
+  ========================================================= -->
+  <script>
+    (function () {
+      // ---------------------------------------------------------
+      // 1. LANGUAGE DATA & SPEECH SYNTHESIS ENGINE
+      // ---------------------------------------------------------
+      const LANGUAGES = {
+        ar: {
+          code: 'ar', label: 'Arabic (العربية)', locale: 'ar-SA', dir: 'rtl',
+          vertigo: 'منذ متى وأنت تعاني من هذا الدوار الشديد؟ هل تشعر أن الغرفة تدور من حولك؟',
+          chestPatient: 'أشعر بغازات ثقيلة وضغط في صدري منذ الصباح، وأشعر بتعرق خفيف.',
+          postop: 'تناول حبة واحدة من المضاد الحيوي صباحاً ومساءً بعد الأكل لمدة 5 أيام. عد للطوارئ فوراً إذا ارتفعت الحرارة أو ظهر نزيف.',
+          morning: 'الصباح', afternoon: 'الظهر', night: 'المساء',
+          afterFood: 'بعد الأكل', beforeFood: 'قبل الأكل', emptyStomach: 'على معدة فارغة',
+          days: 'أيام', tab: 'حبة',
+          passportTitle: 'بطاقة الدواء الآمنة للمريض',
+          passportSub: 'خطة الجرعات المعتمدة من الطبيب',
+          redFlagTitle: 'علامات الخطر — راجع الطوارئ فوراً',
+          redFlags: [
+            'ألم أو ضيق شديد في الصدر أو صعوبة في التنفس',
+            'ارتفاع الحرارة فوق 38.5°م أو نزيف غير طبيعي',
+            'دوخة شديدة أو طفح جلدي بعد تناول الدواء'
+          ],
+          guardrails: {
+            iron: 'تجنب الشاي أو القهوة أو الحليب لمدة 45 دقيقة قبل وبعد حبوب الحديد.',
+            thyroid: 'تناول حبة الغدة الدرقية صباحاً على معدة فارغة وانتظر 45 دقيقة قبل الإفطار.',
+            antibiotic: 'أكمل كامل مدة المضاد الحيوي حتى لو تحسنت الأعراض مبكراً.',
+            fasting: 'قبل الصيام (مثل رمضان)، استشر طبيبك لضبط مواعيد أدوية السكري أو الضغط.'
+          },
+          icuTiles: [
+            { icon: '😣', native: 'ألم شديد', en: 'Patient reports severe pain and needs immediate nurse evaluation.' },
+            { icon: '🫁', native: 'صعوبة في التنفس', en: 'Urgent alert: Patient reports difficulty breathing.' },
+            { icon: '💧', native: 'أحتاج ماء / عطشان', en: 'Patient is requesting water or dry-mouth relief.' },
+            { icon: '🤢', native: 'غثيان / دوخة', en: 'Patient reports nausea or dizziness.' },
+            { icon: '🚻', native: 'أحتاج الحمام', en: 'Patient needs restroom or bedpan assistance.' },
+            { icon: '🔔', native: 'أحتاج الممرضة', en: 'Patient is calling for bedside nurse assistance.' }
+          ],
+          deptPhrases: {
+            desk: { en: 'Welcome. Please share your passport or ID for quick registration.', native: 'أهلاً بك. يرجى تقديم جواز السفر أو الهوية للتسجيل السريع.' },
+            radiology: { en: 'Please lie completely still and hold your breath for 5 seconds during the CT scan.', native: 'يرجى الاستلقاء بهدوء وحبس أنفاسك لمدة 5 ثوانٍ أثناء فحص الأشعة المقطعية.' },
+            lab: { en: 'This blood test requires 10 hours of fasting. You may drink plain water.', native: 'يتطلب فحص الدم هذا الصيام لمدة 10 ساعات. يمكنك شرب الماء العادي فقط.' },
+            pharmacy: { en: 'Take this medicine after meals. Do not stop the antibiotics midway.', native: 'تناول هذا الدواء بعد الأكل. لا تتوقف عن المضاد الحيوي في منتصف العلاج.' }
+          }
+        },
+        kn: {
+          code: 'kn', label: 'Kannada (ಕನ್ನಡ)', locale: 'kn-IN', dir: 'ltr',
+          vertigo: 'ಈ ತೀವ್ರ ತಲೆಸುತ್ತು ಎಷ್ಟು ದಿನಗಳಿಂದ ಇದೆ? ಕೋಣೆ ಸುತ್ತುತ್ತಿರುವಂತೆ ಅನಿಸುತ್ತಿದೆಯೇ?',
+          chestPatient: 'ಬೆಳಿಗ್ಗೆಯಿಂದ ಎದೆಯಲ್ಲಿ ಭಾರವಾದ ಗ್ಯಾಸ್ ತರಹ ನೋವು ಮತ್ತು ಸ್ವಲ್ಪ ಬೆವರು ಬರ್ತಿದೆ.',
+          postop: 'ಆಂಟಿಬಯಾಟಿಕ್ ಮಾತ್ರೆಯನ್ನು ಬೆಳಿಗ್ಗೆ ಮತ್ತು ರಾತ್ರಿ ಊಟದ ನಂತರ 5 ದಿನ ತೆಗೆದುಕೊಳ್ಳಿ. ಜ್ವರ ಅಥವಾ ರಕ್ತಸ್ರಾವ ಕಂಡರೆ ತಕ್ಷಣ ಆಸ್ಪತ್ರೆಗೆ ಬನ್ನಿ.',
+          morning: 'ಬೆಳಿಗ್ಗೆ', afternoon: 'ಮಧ್ಯಾಹ್ನ', night: 'ರಾತ್ರಿ',
+          afterFood: 'ಊಟದ ನಂತರ', beforeFood: 'ಊಟಕ್ಕೆ ಮುಂಚೆ', emptyStomach: 'ಖಾಲಿ ಹೊಟ್ಟೆಯಲ್ಲಿ',
+          days: 'ದಿನಗಳು', tab: 'ಮಾತ್ರೆ',
+          passportTitle: 'ರೋಗಿಯ ಸುರಕ್ಷಿತ ಔಷಧಿ ಕಾರ್ಡ್',
+          passportSub: 'ವೈದ್ಯರು ದೃಢೀಕರಿಸಿದ ದೈನಂದಿನ ಡೋಸೇಜ್ ಯೋಜನೆ',
+          redFlagTitle: 'ತುರ್ತು ಎಚ್ಚರಿಕೆ — ತಕ್ಷಣ ಆಸ್ಪತ್ರೆಗೆ ಬನ್ನಿ',
+          redFlags: [
+            'ತೀವ್ರ ಎದೆ ನೋವು, ಎದೆ ಬಿಗಿತ ಅಥವಾ ಉಸಿರಾಟದ ತೊಂದರೆ',
+            '101°F ಗಿಂತ ಹೆಚ್ಚು ಜ್ವರ ಅಥವಾ ಅಸಹಜ ರಕ್ತಸ್ರಾವ',
+            'ಔಷಧಿ ತೆಗೆದುಕೊಂಡ ನಂತರ ತೀವ್ರ ತಲೆಸುತ್ತು ಅಥವಾ ದದ್ದು'
+          ],
+          guardrails: {
+            iron: 'ಕಬ್ಬಿಣದ (Iron) ಮಾತ್ರೆಯ 45 ನಿಮಿಷ ಮುಂಚೆ/ನಂತರ ಚಹಾ, ಕಾಫಿ ಅಥವಾ ಹಾಲು ಕುಡಿಯಬೇಡಿ.',
+            thyroid: 'ಥೈರಾಯ್ಡ್ ಮಾತ್ರೆಯನ್ನು ಬೆಳಿಗ್ಗೆ ಖಾಲಿ ಹೊಟ್ಟೆಯಲ್ಲಿ ತೆಗೆದುಕೊಂಡು 45 ನಿಮಿಷ ಕಾಯಿರಿ.',
+            antibiotic: 'ನೋವು ಬೇಗ ಕಡಿಮೆಯಾದರೂ ಸಂಪೂರ್ಣ ಆಂಟಿಬಯಾಟಿಕ್ ಕೋರ್ಸ್ ಮುಗಿಸಿ.',
+            fasting: 'ಉಪವಾಸ ಮಾಡುವ ಮುನ್ನ ಶುಗರ್/ಬಿಪಿ ಮಾತ್ರೆ ಸಮಯಕ್ಕೆ ವೈದ್ಯರ ಸಲಹೆ ಪಡೆಯಿರಿ.'
+          },
+          icuTiles: [
+            { icon: '😣', native: 'ತೀವ್ರ ನೋವು', en: 'Patient reports severe pain and needs immediate nurse evaluation.' },
+            { icon: '🫁', native: 'ಉಸಿರಾಟದ ತೊಂದರೆ', en: 'Urgent alert: Patient reports difficulty breathing.' },
+            { icon: '💧', native: 'ನೀರು ಬೇಕು', en: 'Patient is requesting water or dry-mouth relief.' },
+            { icon: '🤢', native: 'ವಾಂತಿ / ತಲೆಸುತ್ತು', en: 'Patient reports nausea or dizziness.' },
+            { icon: '🚻', native: 'ಶೌಚಾಲಯ ಬೇಕು', en: 'Patient needs restroom or bedpan assistance.' },
+            { icon: '🔔', native: 'ನರ್ಸ್ ಸಹಾಯ ಬೇಕು', en: 'Patient is calling for bedside nurse assistance.' }
+          ],
+          deptPhrases: {
+            desk: { en: 'Welcome. Please share your passport or ID for quick registration.', native: 'ಸುಸ್ವಾಗತ. ತ್ವರಿತ ನೋಂದಣಿಗಾಗಿ ದಯವಿಟ್ಟು ನಿಮ್ಮ ಗುರುತಿನ ಚೀಟಿ ನೀಡಿ.' },
+            radiology: { en: 'Please lie completely still and hold your breath for 5 seconds during the CT scan.', native: 'ಸಿಟಿ ಸ್ಕ್ಯಾನ್ ಸಮಯದಲ್ಲಿ ಅಲುಗಾಡದೆ ಮಲಗಿ ಮತ್ತು 5 ಸೆಕೆಂಡು ಉಸಿರು ಹಿಡಿದಿಡಿ.' },
+            lab: { en: 'This blood test requires 10 hours of fasting. You may drink plain water.', native: 'ಈ ರಕ್ತ ಪರೀಕ್ಷೆಗೆ 10 ಗಂಟೆಗಳ ಉಪವಾಸ ಬೇಕು. ನೀವು ಬರಿ ನೀರು ಕುಡಿಯಬಹುದು.' },
+            pharmacy: { en: 'Take this medicine after meals. Do not stop the antibiotics midway.', native: 'ಈ ಔಷಧಿಯನ್ನು ಊಟದ ನಂತರ ತೆಗೆದುಕೊಳ್ಳಿ. ಆಂಟಿಬಯಾಟಿಕ್ ಅನ್ನು ಅರ್ಧದಲ್ಲೇ ನಿಲ್ಲಿಸಬೇಡಿ.' }
+          }
+        },
+        hi: {
+          code: 'hi', label: 'Hindi (हिन्दी)', locale: 'hi-IN', dir: 'ltr',
+          vertigo: 'आपको यह तेज़ चक्कर कब से आ रहे हैं? क्या आपको लगता है कि कमरा घूम रहा है?',
+          chestPatient: 'सुबह से सीने में भारी गैस जैसा दबाव है और हल्का पसीना आ रहा है।',
+          postop: 'एंटीबायोटिक की 1 गोली सुबह और 1 रात में खाने के बाद 5 दिन तक लें। तेज़ बुखार या खून बहने पर तुरंत इमरजेंसी आएँ।',
+          morning: 'सुबह', afternoon: 'दोपहर', night: 'रात',
+          afterFood: 'खाने के बाद', beforeFood: 'खाने से पहले', emptyStomach: 'खाली पेट',
+          days: 'दिन', tab: 'गोली',
+          passportTitle: 'मरीज़ का सुरक्षित दवाई कार्ड',
+          passportSub: 'डॉक्टर द्वारा सत्यापित दैनिक खुराक योजना',
+          redFlagTitle: 'खतरे के संकेत — तुरंत इमरजेंसी में आएँ',
+          redFlags: [
+            'सीने में तेज़ दर्द, भारीपन या सांस लेने में तकलीफ',
+            '101°F से अधिक बुखार या असामान्य रक्तस्राव',
+            'दवाई के बाद तेज़ चक्कर आना या शरीर पर दाने होना'
+          ],
+          guardrails: {
+            iron: 'आयरन की गोली के 45 मिनट पहले और बाद चाय, कॉफी या दूध न पिएँ।',
+            thyroid: 'थायरॉइड की गोली सुबह खाली पेट लें और 45 मिनट बाद ही नाश्ता या चाय लें।',
+            antibiotic: 'लक्षण जल्दी ठीक होने पर भी पूरा एंटीबायोटिक कोर्स ज़रूर पूरा करें।',
+            fasting: 'व्रत या रोज़ा रखने से पहले शुगर/बीपी की दवाई का समय डॉक्टर से पूछें।'
+          },
+          icuTiles: [
+            { icon: '😣', native: 'तेज़ दर्द है', en: 'Patient reports severe pain and needs immediate nurse evaluation.' },
+            { icon: '🫁', native: 'सांस लेने में तकलीफ', en: 'Urgent alert: Patient reports difficulty breathing.' },
+            { icon: '💧', native: 'पानी चाहिए', en: 'Patient is requesting water or dry-mouth relief.' },
+            { icon: '🤢', native: 'जी मिचलाना / चक्कर', en: 'Patient reports nausea or dizziness.' },
+            { icon: '🚻', native: 'वॉशरूम जाना है', en: 'Patient needs restroom or bedpan assistance.' },
+            { icon: '🔔', native: 'नर्स को बुलाएँ', en: 'Patient is calling for bedside nurse assistance.' }
+          ],
+          deptPhrases: {
+            desk: { en: 'Welcome. Please share your passport or ID for quick registration.', native: 'स्वागत है। त्वरित रजिस्ट्रेशन के लिए कृपया अपना आईडी या पासपोर्ट दिखाएँ।' },
+            radiology: { en: 'Please lie completely still and hold your breath for 5 seconds during the CT scan.', native: 'कृपया बिल्कुल शांत लेटें और सीटी स्कैन के दौरान 5 सेकंड सांस रोकें।' },
+            lab: { en: 'This blood test requires 10 hours of fasting. You may drink plain water.', native: 'इस ब्लड टेस्ट के लिए 10 घंटे खाली पेट रहना ज़रूरी है। आप सादा पानी पी सकते हैं।' },
+            pharmacy: { en: 'Take this medicine after meals. Do not stop the antibiotics midway.', native: 'यह दवाई खाने के बाद लें। एंटीबायोटिक को बीच में न छोड़ें।' }
+          }
+        },
+        bn: {
+          code: 'bn', label: 'Bengali (বাংলা)', locale: 'bn-IN', dir: 'ltr',
+          vertigo: 'কতদিন ধরে আপনার এই তীব্র মাথা ঘোরা হচ্ছে? ঘরটা কি ঘুরছে বলে মনে হচ্ছে?',
+          chestPatient: 'সকাল থেকে বুকে ভারী গ্যাসের মতো চাপ লাগছে আর হালকা ঘাম হচ্ছে।',
+          postop: 'অ্যান্টিবায়োটিক ট্যাবলেট সকালে ও রাতে খাওয়ার পরে ৫ দিন খান। জ্বর বা রক্তপাত হলে দ্রুত ইমার্জেন্সিতে আসুন।',
+          morning: 'সকাল', afternoon: 'দুপুর', night: 'রাত',
+          afterFood: 'খাওয়ার পরে', beforeFood: 'খাওয়ার আগে', emptyStomach: 'খালি পেটে',
+          days: 'দিন', tab: 'ট্যাবলেট',
+          passportTitle: 'রোগীর নিরাপদ ওষুধের কার্ড',
+          passportSub: 'ডাক্তার অনুমোদিত দৈনিক ডোজের তালিকা',
+          redFlagTitle: 'বিপদের লক্ষণ — অবিলম্বে ইমার্জেন্সিতে আসুন',
+          redFlags: [
+            'বুকে তীব্র ব্যথা, চাপ বা শ্বাসকষ্ট হওয়া',
+            '১০১°F-এর বেশি জ্বর বা অস্বাভাবিক রক্তপাত',
+            'ওষুধ খাওয়ার পর তীব্র মাথা ঘোরা বা ত্বকে র‍্যাশ'
+          ],
+          guardrails: {
+            iron: 'আয়রন ট্যাবলেট খাওয়ার ৪৫ মিনিট আগে ও পরে চা, কফি বা দুধ খাবেন না।',
+            thyroid: 'থাইরয়েডের ওষুধ সকালে খালি পেটে খেয়ে ৪৫ মিনিট পর চা বা খাবার খান।',
+            antibiotic: 'দ্রুত সুস্থ বোধ করলেও সম্পূর্ণ অ্যান্টিবায়োটিক কোর্স শেষ করুন।',
+            fasting: 'রোজা বা উপবাস করার আগে সুগার/প্রেশারের ওষুধের সময় ডাক্তারের সাথে ঠিক করুন।'
+          },
+          icuTiles: [
+            { icon: '😣', native: 'তীব্র ব্যথা', en: 'Patient reports severe pain and needs immediate nurse evaluation.' },
+            { icon: '🫁', native: 'শ্বাসকষ্ট হচ্ছে', en: 'Urgent alert: Patient reports difficulty breathing.' },
+            { icon: '💧', native: 'জল চাই', en: 'Patient is requesting water or dry-mouth relief.' },
+            { icon: '🤢', native: 'বমি ভাব / মাথা ঘোরা', en: 'Patient reports nausea or dizziness.' },
+            { icon: '🚻', native: 'ওয়াশরুম যেতে হবে', en: 'Patient needs restroom or bedpan assistance.' },
+            { icon: '🔔', native: 'নার্সকে ডাকুন', en: 'Patient is calling for bedside nurse assistance.' }
+          ],
+          deptPhrases: {
+            desk: { en: 'Welcome. Please share your passport or ID for quick registration.', native: 'স্বাগতম। দ্রুত রেজিস্ট্রেশনের জন্য অনুগ্রহ করে আপনার পাসপোর্ট বা আইডি দিন।' },
+            radiology: { en: 'Please lie completely still and hold your breath for 5 seconds during the CT scan.', native: 'অনুগ্রহ করে স্থির হয়ে শুয়ে থাকুন এবং সিটি স্ক্যানের সময় ৫ সেকেন্ড শ্বাস ধরে রাখুন।' },
+            lab: { en: 'This blood test requires 10 hours of fasting. You may drink plain water.', native: 'এই রক্ত পরীক্ষার জন্য ১০ ঘণ্টা খালি পেটে থাকতে হবে। আপনি সাধারণ জল খেতে পারেন।' },
+            pharmacy: { en: 'Take this medicine after meals. Do not stop the antibiotics midway.', native: 'এই ওষুধটি খাওয়ার পরে খান। অ্যান্টিবায়োটিক মাঝপথে বন্ধ করবেন না।' }
+          }
+        },
+        ta: {
+          code: 'ta', label: 'Tamil (தமிழ்)', locale: 'ta-IN', dir: 'ltr',
+          vertigo: 'இந்த கடுமையான தலைசுற்றல் எத்தனை நாட்களாக உள்ளது? அறை சுழல்வது போல் உணர்கிறீர்களா?',
+          chestPatient: 'காலையிலிருந்து நெஞ்சில் கனமான வாயு அழுத்தம் போலவும் லேசான வியர்வையும் உள்ளது.',
+          postop: 'ஆன்டிபயாடிக் மாத்திரையை காலை மற்றும் இரவு உணவுக்குப் பின் 5 நாட்கள் எடுத்துக் கொள்ளுங்கள். காய்ச்சல் இருந்தால் உடனே வாருங்கள்.',
+          morning: 'காலை', afternoon: 'மதியம்', night: 'இரவு',
+          afterFood: 'உணவுக்குப் பின்', beforeFood: 'உணவுக்கு முன்', emptyStomach: 'வெறும் வயிற்றில்',
+          days: 'நாட்கள்', tab: 'மாத்திரை',
+          passportTitle: 'நோயாளி பாதுகாப்பான மருந்து அட்டை',
+          passportSub: 'மருத்துவர் உறுதிப்படுத்திய தினசரி மருந்து திட்டம்',
+          redFlagTitle: 'அவசர அறிகுறிகள் — உடனடியாக மருத்துவமனைக்கு வாருங்கள்',
+          redFlags: [
+            'கடுமையான நெஞ்சு வலி, அழுத்தம் அல்லது மூச்சுத் திணறல்',
+            '101°F-க்கு மேல் காய்ச்சல் அல்லது அசாதாரண இரத்தப்போக்கு',
+            'மருந்து எடுத்த பின் தலைசுற்றல் அல்லது தோல் தடிப்பு'
+          ],
+          guardrails: {
+            iron: 'இரும்புச்சத்து மாத்திரைக்கு 45 நிமிடம் முன்/பின் டீ, காபி அல்லது பால் தவிர்க்கவும்.',
+            thyroid: 'தைராய்டு மாத்திரையை காலையில் வெறும் வயிற்றில் எடுத்து 45 நிமிடம் காத்திருக்கவும்.',
+            antibiotic: 'வலி விரைவில் குறைந்தாலும் முழு ஆன்டிபயாடிக் நாட்களையும் முடிக்கவும்.',
+            fasting: 'விரதம் இருப்பதற்கு முன் சர்க்கரை/ரத்த அழுத்த மாத்திரை நேரத்தை மருத்துவரிடம் கேளுங்கள்.'
+          },
+          icuTiles: [
+            { icon: '😣', native: 'கடுமையான வலி', en: 'Patient reports severe pain and needs immediate nurse evaluation.' },
+            { icon: '🫁', native: 'மூச்சுத் திணறல்', en: 'Urgent alert: Patient reports difficulty breathing.' },
+            { icon: '💧', native: 'தண்ணீர் வேண்டும்', en: 'Patient is requesting water or dry-mouth relief.' },
+            { icon: '🤢', native: 'குமட்டல் / தலைசுற்றல்', en: 'Patient reports nausea or dizziness.' },
+            { icon: '🚻', native: 'கழிப்பறை உதவி', en: 'Patient needs restroom or bedpan assistance.' },
+            { icon: '🔔', native: 'செவிலியர் உதவி', en: 'Patient is calling for bedside nurse assistance.' }
+          ],
+          deptPhrases: {
+            desk: { en: 'Welcome. Please share your passport or ID for quick registration.', native: 'வணக்கம். விரைவான பதிவுக்கு உங்கள் அடையாள அட்டை அல்லது பாஸ்போர்ட்டை வழங்கவும்.' },
+            radiology: { en: 'Please lie completely still and hold your breath for 5 seconds during the CT scan.', native: 'சிடி ஸ்கேன் போது அசையாமல் படுத்து 5 வினாடிகள் மூச்சைப் பிடித்துக் கொள்ளவும்.' },
+            lab: { en: 'This blood test requires 10 hours of fasting. You may drink plain water.', native: 'இந்த ரத்தப் பரிசோதனைக்கு 10 மணி நேரம் வெறும் வயிறு தேவை. தண்ணீர் குடிக்கலாம்.' },
+            pharmacy: { en: 'Take this medicine after meals. Do not stop the antibiotics midway.', native: 'இந்த மருந்தை உணவுக்குப் பின் எடுக்கவும். ஆன்டிபயாடிக்கை பாதியில் நிறுத்த வேண்டாம்.' }
+          }
+        },
+        fr: {
+          code: 'fr', label: 'French (Français)', locale: 'fr-FR', dir: 'ltr',
+          vertigo: 'Depuis combien de temps avez-vous ces vertiges intenses ? Avez-vous l’impression que la pièce tourne ?',
+          chestPatient: 'Je ressens une lourdeur gazeuse dans la poitrine depuis ce matin avec une légère sueur.',
+          postop: 'Prenez 1 comprimé d’antibiotique matin et soir après le repas pendant 5 jours. Revenez aux urgences en cas de fièvre.',
+          morning: 'Matin', afternoon: 'Midi', night: 'Soir',
+          afterFood: 'Après le repas', beforeFood: 'Avant le repas', emptyStomach: 'À jeun',
+          days: 'jours', tab: 'comprimé',
+          passportTitle: 'Carte Médicaments Sécurisée',
+          passportSub: 'Plan de posologie validé par le médecin',
+          redFlagTitle: 'Signes d’Alerte — Urgences Immédiates',
+          redFlags: [
+            'Douleur thoracique intense, oppression ou essoufflement',
+            'Fièvre supérieure à 38,5°C ou saignement inhabituel',
+            'Vertiges sévères ou éruption cutanée après la prise'
+          ],
+          guardrails: {
+            iron: 'Évitez thé, café et lait 45 min avant et après les comprimés de fer.',
+            thyroid: 'Prenez le comprimé pour la thyroïde à jeun et attendez 45 min avant le repas.',
+            antibiotic: 'Terminez tout le traitement antibiotique même si les symptômes disparaissent.',
+            fasting: 'Avant un jeûne, consultez votre médecin pour ajuster vos médicaments diabète/tension.'
+          },
+          icuTiles: [
+            { icon: '😣', native: 'Douleur intense', en: 'Patient reports severe pain and needs immediate nurse evaluation.' },
+            { icon: '🫁', native: 'Essoufflement', en: 'Urgent alert: Patient reports difficulty breathing.' },
+            { icon: '💧', native: 'Besoin d’eau', en: 'Patient is requesting water or dry-mouth relief.' },
+            { icon: '🤢', native: 'Nausée / Vertiges', en: 'Patient reports nausea or dizziness.' },
+            { icon: '🚻', native: 'Toilettes', en: 'Patient needs restroom or bedpan assistance.' },
+            { icon: '🔔', native: 'Appeler l’infirmière', en: 'Patient is calling for bedside nurse assistance.' }
+          ],
+          deptPhrases: {
+            desk: { en: 'Welcome. Please share your passport or ID for quick registration.', native: 'Bienvenue. Veuillez présenter votre passeport ou pièce d’identité pour l’enregistrement.' },
+            radiology: { en: 'Please lie completely still and hold your breath for 5 seconds during the CT scan.', native: 'Restez immobile et retenez votre souffle pendant 5 secondes durant le scanner.' },
+            lab: { en: 'This blood test requires 10 hours of fasting. You may drink plain water.', native: 'Cette prise de sang nécessite 10 heures de jeûne. Vous pouvez boire de l’eau plate.' },
+            pharmacy: { en: 'Take this medicine after meals. Do not stop the antibiotics midway.', native: 'Prenez ce médicament après les repas. N’arrêtez pas les antibiotiques en cours de route.' }
+          }
+        }
+      };
+
+      function stopSpeech() {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+      }
+
+      function speakText(text, locale, rate) {
+        stopSpeech();
+        if (!('speechSynthesis' in window)) return;
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = locale || 'en-IN';
+        utter.rate = rate || 0.88;
+        window.speechSynthesis.speak(utter);
+      }
+
+      // ---------------------------------------------------------
+      // 2. MOBILE MENU TOGGLE
+      // ---------------------------------------------------------
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // ---------------------------------------------------------
+      // 3. HERO MINI LIVE PREVIEW
+      // ---------------------------------------------------------
+      const heroLangSelect = document.getElementById('heroLangSelect');
+      const heroBubbleLabel = document.getElementById('heroBubbleLabel');
+      const heroTranslatedText = document.getElementById('heroTranslatedText');
+      const heroPlayBtn = document.getElementById('heroPlayBtn');
+
+      function renderHeroPreview() {
+        const lang = LANGUAGES[heroLangSelect.value] || LANGUAGES.ar;
+        heroBubbleLabel.textContent = `PROVIDER • ENGLISH → ${lang.label.split(' ')[0].toUpperCase()}`;
+        heroTranslatedText.textContent = lang.vertigo;
+        heroTranslatedText.dir = lang.dir;
+      }
+
+      heroLangSelect.addEventListener('change', renderHeroPreview);
+      heroPlayBtn.addEventListener('click', () => {
+        const lang = LANGUAGES[heroLangSelect.value] || LANGUAGES.ar;
+        speakText(lang.vertigo, lang.locale, 0.86);
+      });
+      renderHeroPreview();
+
+      // ---------------------------------------------------------
+      // 4. COMPLETE 6-PERSONA HUB
+      // ---------------------------------------------------------
+      const PERSONAS = [
+        {
+          id: 'directors',
+          short: 'Hospital Directors',
+          icon: '🏛️',
+          title: 'Hospital Directors, Medical Superintendents & Clinic Owners',
+          subtitle: 'Eliminate external interpreter bleed, zero hardware CapEx, and protect international patient conversions.',
+          metricBadge: '70%–85% Lower Interpreter Spend',
+          pains: [
+            'Paying ₹1,500–₹3,500 per ad-hoc interpreter visit or ₹25,000–₹45,000/month salary for just one language.',
+            'Dedicated Video Remote Interpreting (VRI) hardware carts demand ₹1.5–₹3 Lakhs upfront CapEx.',
+            'International surgical admissions (₹50k–₹5L+ billing) risk walking out due to lobby & billing language friction.',
+            'Long 6-month hospital IT/EHR approvals stall modern clinical communication tools.'
+          ],
+          solutions: [
+            'Opens instantly in any existing desk PC, tablet, or coordinator phone—₹0 hardware and zero IT restructuring.',
+            'Hospital Desk Pro covers up to 10 desks across 7+ languages 24/7 for ₹9,999/month (less than 3 external visits).',
+            'Browser-only voice processing with zero raw audio stored on servers—DPDP-friendly and safe to pilot immediately.',
+            '14-day controlled single-desk pilot (50 consults, ₹0) proves ROI with real staff before any purchase order.'
+          ],
+          workflow: 'Approve 1 international desk or busy OPD room for a 14-day pilot → track coordinator time saved & WhatsApp discharge adoption → lock Founding Bengaluru Partner rate (20% off Year 1).',
+          features: ['Shared Desk Licensing (Up to 10+ Stations)', 'Zero Raw Audio Privacy Architecture', 'NABH Billing & Consent Audit Trail (Wave 3)', 'Custom Hospital Branding on WhatsApp Cards'],
+          plan: 'Hospital Desk Pro (₹9,999/mo)'
+        },
+        {
+          id: 'doctors',
+          short: 'Doctors & OPDs',
+          icon: '🩺',
+          title: 'OPD Doctors, Specialists & Emergency Clinicians',
+          subtitle: 'Accurate symptom history across language barriers—with provider-only cultural idiom guardrails.',
+          metricBadge: 'Prevents Missed Triage Idioms',
+          pains: [
+            'Generic translation apps translate literally—missing high-risk idioms like "heavy chest gas" (cardiac pain) or spinning vertigo vs. lightheadedness.',
+            'Pulling bilingual nurses away from other wards slows down OPD token flow.',
+            'Anxious or polite patients nod "yes" during discharge without truly understanding medicine dosages.'
+          ],
+          solutions: [
+            'Dual-line verification displays the clinician’s exact English question right above the translated script & spoken audio.',
+            'Amber Provider-Only Clinical Cues automatically flag high-risk cultural symptom expressions inside the exam room.',
+            '1-Click Copy Text pastes a clean English clinical summary straight into any existing HMS/EHR.',
+            'Wave 1 Dosage-Lock & Wave 2 Teach-Back Verifier verify patient comprehension before closing the consult.'
+          ],
+          workflow: 'Select Patient Language → speak or type clinical questions → inspect amber Clinical Cues on patient replies → copy English note to EHR & tap Clear.',
+          features: ['Live Bidirectional Voice + Typed Fallback', 'Amber Provider-Only Clinical Cues', '1-Click English EHR Summary Copy', 'Specialty Code-Mix Radar (Wave 3)'],
+          plan: 'Clinic Starter (₹2,499/mo) or Hospital Desk Pro'
+        },
+        {
+          id: 'nurses',
+          short: 'Nurses & ICU',
+          icon: '🛏️',
+          title: 'Triage Nurses, Ward Sisters & ICU / Oncology Staff',
+          subtitle: 'Fast bedside clarity—even for intubated, stroke, or throat-cancer patients who cannot speak.',
+          metricBadge: 'Works Even When Patients Cannot Speak',
+          pains: [
+            'Noisy emergency rooms and crowded triage desks make voice-only consumer apps unreliable.',
+            'Standard translators are completely unusable for voiceless ICU, post-op, tracheostomy, or stroke patients.',
+            'Night shifts rarely have dedicated multilingual coordinators available on the ward.'
+          ],
+          solutions: [
+            'Noise-proof typed input bar still outputs crisp spoken native audio at the bedside.',
+            'Wave 2 Silent Bedside / Non-Verbal Mode lets voiceless patients tap native symptom tiles that speak urgent English alerts aloud to nurses.',
+            '1-tap Clear wipes patient transcripts immediately between beds for zero data bleed.'
+          ],
+          workflow: 'Use voice or typed intake at triage → switch to Silent Bedside Mode on ward tablets for non-verbal patients → reset in one tap between shifts.',
+          features: ['Noise-Proof Typed Translation + TTS', 'Silent Bedside Visual Symptom Board (Wave 2)', 'Instant 1-Tap Transcript Privacy Reset', '24/7 Zero-Wait Ward Availability'],
+          plan: 'Hospital Desk Pro (₹9,999/mo)'
+        },
+        {
+          id: 'mvtf',
+          short: 'Int’l Desks & MVTFs',
+          icon: '🌍',
+          title: 'International Patient Desks & Medical Value Travel Facilitators',
+          subtitle: 'Seamless Arabic, Bengali, French & African corridor support from airport intake to post-op discharge.',
+          metricBadge: 'Built for Bengaluru Int’l Corridors',
+          pains: [
+            'Coordinators burn out translating routine registration, lab prep, and after-hours follow-up calls.',
+            'Patients face the same language wall 5 times in one hospital visit: Reception, OPD, Radiology, Lab, and Pharmacy.',
+            'Misunderstood package estimates or ICU billing escalations trigger international patient disputes.'
+          ],
+          solutions: [
+            'Native script + Right-to-Left (RTL) Arabic formatting switches in two seconds on any coordinator smartphone.',
+            'Custom agency/hospital branding on every WhatsApp Care Card builds immediate family trust.',
+            'Wave 2 Zero-PII Department Handoff QR pre-loads Radiology, Lab, and Pharmacy instructions without storing PII.',
+            'Wave 3 Pre-Vetted Multilingual Billing & Consent Audio Walkthroughs reduce billing escalations.'
+          ],
+          workflow: 'Open ?demo=dhvani on coordinator phone → handle intake & consults → send branded bilingual WhatsApp care card → hand off across departments via QR.',
+          features: ['Arabic RTL, Bengali, French & Custom Languages', 'Branded Bilingual WhatsApp Care Cards', 'Zero-PII Department Handoff QR (Wave 2)', 'NABH Billing & Consent Walkthroughs (Wave 3)'],
+          plan: 'Hospital Desk Pro (₹9,999/mo)'
+        },
+        {
+          id: 'pharmacy',
+          short: 'Pharmacy & Discharge',
+          icon: '💊',
+          title: 'Hospital Pharmacies, Discharge Desks & Care Coordinators',
+          subtitle: 'Replace confusing English discharge papers with deterministic Dosage-Lock pictogram cards.',
+          metricBadge: 'Zero LLM Dosage Hallucinations',
+          pains: [
+            'Elderly or non-literate patients misread dense English discharge summaries once they return home.',
+            'Generic AI translators occasionally distort tablet counts, durations, or meal timings.',
+            'Real-world household habits (drinking chai right after Iron pills, religious fasting on insulin) silently sabotage recovery.'
+          ],
+          solutions: [
+            'Wave 1 Dosage-Lock Card uses clinician-verified deterministic templates paired with an inline English back-translation check.',
+            'Visual 🌅 Morning / ☀️ Afternoon / 🌙 Night pictogram tiles make dosing effortless even without reading literacy.',
+            'Auto-activates cultural shields: 45-min Tea/Coffee/Milk blocker, Empty-Stomach Thyroid rule, Antibiotic completion, and Fasting safety.'
+          ],
+          workflow: 'Select hospital preset or lock custom medicines → verify English back-translation → send bilingual card on WhatsApp or print clean A4 PDF.',
+          features: ['Deterministic Dosage-Lock Engine (Wave 1)', 'Visual Sun/Moon Pictogram Tiles', 'Cultural Drug-Food & Fasting Shields', '1-Tap WhatsApp Share + Print-Ready PDF'],
+          plan: 'Hospital Desk Pro (₹9,999/mo)'
+        },
+        {
+          id: 'patients',
+          short: 'Patients & Families',
+          icon: '🤝',
+          title: 'Patients, Elderly Caregivers & Family Attendants',
+          subtitle: 'Clarity, dignity, and replayable voice instructions in your own mother tongue—at the clinic and at home.',
+          metricBadge: 'Zero-Literacy Audio & Icon Care',
+          pains: [
+            'Medical anxiety spikes when patients cannot describe symptoms accurately or understand the doctor’s plan.',
+            'Forgetting dosage schedules or warning signs hours after leaving the hospital.',
+            'Feeling helpless and unheard during ICU stays or post-surgery recovery.'
+          ],
+          solutions: [
+            'Hear every doctor instruction spoken clearly in calm, natural native audio—no reading required.',
+            'Receive a permanent bilingual WhatsApp Care Card with visual pill icons and "Return to ER" emergency red flags.',
+            'No app download, no login, and zero personal audio recordings kept on external servers.'
+          ],
+          workflow: 'Speak naturally in mother tongue during consult → hear doctor’s guidance clearly → keep bilingual WhatsApp medicine & emergency card on family phone.',
+          features: ['Calm Replayable Native Audio Playback', 'Visual Icon Medicine Passport', 'Native-Language Emergency Red Flags', 'Voiceless Bedside Tap-to-Speak Dignity'],
+          plan: 'Free for Patients (Hospital-Provided)'
+        }
+      ];
+
+      let activePersonaId = 'directors';
+      const personaTabsEl = document.getElementById('personaTabs');
+      const personaPanelEl = document.getElementById('personaPanel');
+
+      function renderPersonas() {
+        personaTabsEl.innerHTML = PERSONAS.map((p) => `
+          <button type="button" data-persona="${p.id}"
+            class="persona-btn ${p.id === activePersonaId ? 'active' : ''} flex flex-col items-start gap-1.5 p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-teal-500/40 text-left transition-all">
+            <span class="text-xl">${p.icon}</span>
+            <span class="text-xs font-extrabold text-slate-200 leading-tight">${p.short}</span>
+          </button>
+        `).join('');
+
+        personaTabsEl.querySelectorAll('button').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activePersonaId = btn.dataset.persona;
+            renderPersonas();
+          });
+        });
+
+        const p = PERSONAS.find((item) => item.id === activePersonaId) || PERSONAS[0];
+        const waMsg = encodeURIComponent(
+          `Namaskara Achala Enterprises! I am exploring Achala Dhvani as a ${p.short} (${p.title}). I would like to schedule a live demo / 14-day pilot.`
+        );
+
+        personaPanelEl.innerHTML = `
+          <div class="space-y-6 fade-panel">
+            <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-5 border-b border-slate-800">
+              <div class="flex items-start gap-4">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-teal-400/20 to-emerald-500/15 border border-teal-400/40 flex items-center justify-center text-3xl shrink-0">
+                  ${p.icon}
+                </div>
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-full bg-teal-500/15 border border-teal-400/30 text-[10px] font-mono font-bold uppercase tracking-wider text-teal-300 mb-1.5">
+                    ${p.metricBadge}
+                  </span>
+                  <h3 class="text-xl sm:text-2xl font-black text-white leading-snug">${p.title}</h3>
+                  <p class="text-xs sm:text-sm text-slate-300 mt-1">${p.subtitle}</p>
+                </div>
+              </div>
+              <div class="shrink-0 flex flex-wrap gap-2">
+                <a href="https://wa.me/917676206966?text=${waMsg}" target="_blank" rel="noopener noreferrer"
+                   class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition-colors">
+                  📲 Discuss for This Role
+                </a>
+                <a href="https://neuro-reset-app.vercel.app/?demo=dhvani" target="_blank" rel="noopener noreferrer"
+                   class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-teal-300 font-bold text-xs transition-colors">
+                  Open Live App ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div class="rounded-2xl bg-rose-950/20 border border-rose-500/25 p-5 space-y-3">
+                <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-rose-300">⚠️ Daily Friction Solved</h4>
+                <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300">
+                  ${p.pains.map((item) => `<li class="flex gap-2.5"><span class="text-rose-400 font-bold shrink-0">✕</span><span>${item}</span></li>`).join('')}
+                </ul>
+              </div>
+
+              <div class="rounded-2xl bg-emerald-950/20 border border-emerald-500/25 p-5 space-y-3">
+                <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-emerald-300">✓ How Achala Dhvani Delivers Impact</h4>
+                <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200">
+                  ${p.solutions.map((item) => `<li class="flex gap-2.5"><span class="text-emerald-400 font-black shrink-0">✓</span><span>${item}</span></li>`).join('')}
+                </ul>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-1">
+              <div class="lg:col-span-7 rounded-2xl bg-slate-950/80 border border-slate-800 p-4">
+                <p class="text-[10px] font-mono font-bold uppercase tracking-wider text-teal-400 mb-1">DAY-IN-THE-LIFE WORKFLOW</p>
+                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${p.workflow}</p>
+              </div>
+              <div class="lg:col-span-5 rounded-2xl bg-slate-950/80 border border-slate-800 p-4 space-y-2">
+                <div class="flex items-center justify-between">
+                  <p class="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-300">KEY CAPABILITIES</p>
+                  <span class="text-[10px] font-bold text-slate-400">${p.plan}</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${p.features.map((f) => `<span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-[11px] font-semibold text-slate-200">${f}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      renderPersonas();
+
+      // ---------------------------------------------------------
+      // 5. INTERACTIVE LIVE SANDBOX (3 MODES)
+      // ---------------------------------------------------------
+      let currentLangCode = 'ar';
+      let currentScenario = 'vertigo';
+      let currentPreset = 'anemia';
+      let currentDept = 'desk';
+      const sandboxLangSelect = document.getElementById('sandboxLangSelect');
+      const stopGlobalAudioBtn = document.getElementById('stopGlobalAudioBtn');
+
+      stopGlobalAudioBtn.addEventListener('click', stopSpeech);
+
+      // Tab Switching
+      document.querySelectorAll('.sandbox-tab').forEach((tabBtn) => {
+        tabBtn.addEventListener('click', () => {
+          stopSpeech();
+          const target = tabBtn.dataset.sandboxTab;
+          document.querySelectorAll('.sandbox-tab').forEach((b) => b.classList.remove('active'));
+          tabBtn.classList.add('active');
+          document.querySelectorAll('.sandbox-view').forEach((v) => v.classList.add('hidden'));
+          document.getElementById(`sandbox-${target}`).classList.remove('hidden');
+        });
+      });
+
+      // --- Sandbox Tab 1: Voice & Cultural Idioms ---
+      const voiceTranscriptArea = document.getElementById('voiceTranscriptArea');
+      const takeawayPreviewBox = document.getElementById('takeawayPreviewBox');
+      const takeawayPreviewText = document.getElementById('takeawayPreviewText');
+
+      function getScenarioBubble(scenarioKey, lang) {
+        if (scenarioKey === 'vertigo') {
+          return {
+            speaker: 'PROVIDER',
+            badge: `PROVIDER • ENGLISH → ${lang.label.split(' ')[0].toUpperCase()}`,
+            original: 'How long have you had this severe dizziness? Does the room feel like it is spinning?',
+            translated: lang.vertigo,
+            dir: lang.dir,
+            ttsText: lang.vertigo,
+            ttsLocale: lang.locale,
+            cue: 'Distinguishes true Vertigo (spinning / vestibular) from general lightheadedness (BP / cardiac).'
+          };
+        }
+        if (scenarioKey === 'chest') {
+          return {
+            speaker: 'PATIENT',
+            badge: `PATIENT • ${lang.label.split(' ')[0].toUpperCase()} → ENGLISH`,
+            original: lang.chestPatient,
+            translated: 'I have had heavy gas-like pressure in my chest since morning with mild sweating.',
+            dir: 'ltr',
+            origDir: lang.dir,
+            ttsText: lang.chestPatient,
+            ttsLocale: lang.locale,
+            cue: 'HIGH-RISK CULTURAL IDIOM: "Heavy chest gas" + sweating across South Asian & GCC patients requires immediate Acute Cardiac / ECG Rule-Out (do not dismiss as acidity).'
+          };
+        }
+        return {
+          speaker: 'PROVIDER',
+          badge: `PROVIDER • ENGLISH → ${lang.label.split(' ')[0].toUpperCase()}`,
+          original: 'Take 1 antibiotic tablet morning and night after food for 5 days. Return to ER immediately for high fever or bleeding.',
+          translated: lang.postop,
+          dir: lang.dir,
+          ttsText: lang.postop,
+          ttsLocale: lang.locale,
+          cue: 'Post-Op Compliance Check: Reinforce full 5-day antibiotic completion & export directly to bilingual WhatsApp Care Card.'
+        };
+      }
+
+      function renderVoiceSandbox() {
+        const lang = LANGUAGES[currentLangCode] || LANGUAGES.ar;
+        const item = getScenarioBubble(currentScenario, lang);
+        const isPatient = item.speaker === 'PATIENT';
+
+        voiceTranscriptArea.innerHTML = `
+          <div class="max-w-3xl ${isPatient ? 'mr-auto' : 'ml-auto'} rounded-2xl ${isPatient ? 'bg-slate-900 border-rose-500/40' : 'bg-teal-950/40 border-teal-500/40'} border p-4 sm:p-5 space-y-3 fade-panel">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[10px] font-mono font-bold uppercase tracking-wider ${isPatient ? 'text-rose-300' : 'text-teal-300'}">${item.badge}</span>
+              <button id="playScenarioBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 border border-teal-500/40 text-teal-300 text-xs font-extrabold">
+                ▶ Play Native Audio
+              </button>
+            </div>
+            <p dir="${item.origDir || 'ltr'}" class="text-xs italic text-slate-400 leading-relaxed">${item.original}</p>
+            <p dir="${item.dir}" class="text-base sm:text-lg font-bold text-white leading-relaxed">${item.translated}</p>
+            <div class="rounded-xl bg-amber-500/10 border border-amber-400/40 px-3.5 py-2.5 text-xs text-amber-200 leading-relaxed">
+              <strong class="text-amber-300">🩺 Clinical Cue (Provider-Only):</strong> ${item.cue}
+            </div>
+          </div>
+        `;
+
+        document.getElementById('playScenarioBtn').addEventListener('click', () => {
+          speakText(item.ttsText, item.ttsLocale, 0.86);
+        });
+
+        // Update Takeaway text
+        takeawayPreviewText.textContent = [
+          `*ACHALA DHVANI — PATIENT CARE SUMMARY*`,
+          `Language Pair: English ↔ ${lang.label}`,
+          ``,
+          `*PATIENT INSTRUCTIONS (${lang.label}):*`,
+          lang.postop,
+          ``,
+          `*CLINICIAN SUMMARY (ENGLISH / EHR):*`,
+          `• Symptom / Idiom Check: ${item.cue}`,
+          `• Medicine Plan: Antibiotic 1-0-1 after food x 5 days. ER red flags communicated.`,
+          ``,
+          `_Generated via Achala Dhvani (Clinical Context Voice). Confirm critical dosages with your doctor._`
+        ].join('\n');
+      }
+
+      document.querySelectorAll('.scenario-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentScenario = btn.dataset.scenario;
+          document.querySelectorAll('.scenario-btn').forEach((b) => {
+            b.className = 'scenario-btn px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 text-xs font-bold transition-all';
+          });
+          btn.className = 'scenario-btn px-3 py-1.5 rounded-xl bg-teal-500/20 border border-teal-400 text-teal-200 text-xs font-bold transition-all';
+          renderVoiceSandbox();
+        });
+      });
+
+      document.getElementById('openTakeawayPreviewBtn').addEventListener('click', () => {
+        takeawayPreviewBox.classList.toggle('hidden');
+      });
+
+      document.getElementById('clearTranscriptBtn').addEventListener('click', () => {
+        stopSpeech();
+        takeawayPreviewBox.classList.add('hidden');
+        voiceTranscriptArea.innerHTML = `
+          <div class="py-12 text-center space-y-2">
+            <p class="text-sm font-bold text-emerald-300">✓ Transcript Cleared for Next Patient</p>
+            <p class="text-xs text-slate-400">Zero raw audio stored on external servers. Tap any Instant Clinical Demo button above to resume.</p>
+          </div>
+        `;
+      });
+
+      document.getElementById('copyTakeawayBtn').addEventListener('click', () => {
+        navigator.clipboard?.writeText(takeawayPreviewText.textContent);
+        const btn = document.getElementById('copyTakeawayBtn');
+        btn.textContent = '✓ Copied!';
+        setTimeout(() => { btn.textContent = '📋 Copy Text'; }, 2000);
+      });
+
+      document.getElementById('shareTakeawayWaBtn').addEventListener('click', () => {
+        window.open(`https://wa.me/?text=${encodeURIComponent(takeawayPreviewText.textContent)}`, '_blank', 'noopener,noreferrer');
+      });
+
+      // --- Sandbox Tab 2: Wave 1 Pro Dosage-Lock Pictogram Card ---
+      const PRESETS = {
+        anemia: {
+          title: 'Anemia & Thyroid (Blocker Shield)',
+          guardrails: ['thyroid', 'iron'],
+          meds: [
+            { name: 'Levothyroxine 50 mcg', purpose: 'Thyroid Hormone', m: 1, a: 0, n: 0, meal: 'emptyStomach', mealEn: 'Empty Stomach', days: 30 },
+            { name: 'Ferrous Ascorbate + Folic Acid', purpose: 'Iron / Hemoglobin Builder', m: 0, a: 1, n: 0, meal: 'afterFood', mealEn: 'After Food', days: 30 }
+          ]
+        },
+        postop: {
+          title: 'Post-Op Surgical Discharge',
+          guardrails: ['antibiotic'],
+          meds: [
+            { name: 'Amoxicillin + Clavulanate 625 mg', purpose: 'Post-Op Infection Shield', m: 1, a: 0, n: 1, meal: 'afterFood', mealEn: 'After Food', days: 5 },
+            { name: 'Pantoprazole 40 mg', purpose: 'Stomach Acid Protection', m: 1, a: 0, n: 0, meal: 'beforeFood', mealEn: 'Before Food', days: 7 }
+          ]
+        },
+        cardiac: {
+          title: 'Cardiac & Diabetes Follow-Up',
+          guardrails: ['fasting'],
+          meds: [
+            { name: 'Metformin SR 500 mg', purpose: 'Blood Sugar Control', m: 1, a: 0, n: 1, meal: 'afterFood', mealEn: 'After Food', days: 30 },
+            { name: 'Telmisartan 40 mg', purpose: 'Blood Pressure Control', m: 1, a: 0, n: 0, meal: 'afterFood', mealEn: 'After Food', days: 30 }
+          ]
+        }
+      };
+
+      const dosagePassportCard = document.getElementById('dosagePassportCard');
+
+      function renderDosagePassport() {
+        const lang = LANGUAGES[currentLangCode] || LANGUAGES.ar;
+        const preset = PRESETS[currentPreset] || PRESETS.anemia;
+
+        const medsHtml = preset.meds.map((med, idx) => {
+          const slots = [];
+          if (med.m) slots.push(`${lang.morning}: ${med.m} ${lang.tab}`);
+          if (med.a) slots.push(`${lang.afternoon}: ${med.a} ${lang.tab}`);
+          if (med.n) slots.push(`${lang.night}: ${med.n} ${lang.tab}`);
+          const nativeLine = `${slots.join(' • ')} — ${lang[med.meal]} (${med.days} ${lang.days})`;
+          const enCheck = `${med.m}-${med.a}-${med.n} (${med.mealEn} for ${med.days} days)`;
+
+          return `
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h4 class="font-black text-sm text-slate-900">${med.name}</h4>
+                    <span class="px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 text-[10px] font-extrabold">🔒 Deterministic Lock</span>
+                  </div>
+                  <p class="text-[11px] text-slate-500 font-medium">${med.purpose}</p>
+                </div>
+                <button type="button" data-speak-med="${idx}" class="speak-med-btn px-2.5 py-1 rounded-lg bg-slate-900 text-teal-300 text-[11px] font-bold hover:bg-slate-800">
+                  ▶ Play
+                </button>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div class="rounded-xl p-2 text-center border ${med.m ? 'bg-teal-50 border-teal-300 text-teal-950' : 'bg-white border-slate-200 text-slate-300'}">
+                  <div class="text-base">🌅</div>
+                  <div class="text-[10px] font-bold">${lang.morning}</div>
+                  <div class="text-sm font-black">${med.m || '—'}</div>
+                </div>
+                <div class="rounded-xl p-2 text-center border ${med.a ? 'bg-teal-50 border-teal-300 text-teal-950' : 'bg-white border-slate-200 text-slate-300'}">
+                  <div class="text-base">☀️</div>
+                  <div class="text-[10px] font-bold">${lang.afternoon}</div>
+                  <div class="text-sm font-black">${med.a || '—'}</div>
+                </div>
+                <div class="rounded-xl p-2 text-center border ${med.n ? 'bg-teal-50 border-teal-300 text-teal-950' : 'bg-white border-slate-200 text-slate-300'}">
+                  <div class="text-base">🌙</div>
+                  <div class="text-[10px] font-bold">${lang.night}</div>
+                  <div class="text-sm font-black">${med.n || '—'}</div>
+                </div>
+              </div>
+              <div class="bg-white rounded-xl p-2.5 border border-slate-200 space-y-1">
+                <p class="text-xs font-extrabold text-slate-900">${nativeLine}</p>
+                <p dir="ltr" class="text-[10px] font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded inline-block">✓ Back-Translation Check: ${enCheck}</p>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const guardrailsHtml = preset.guardrails.map((gKey) => `
+          <p class="text-xs font-bold text-amber-950">🛡️ ${lang.guardrails[gKey]}</p>
+        `).join('');
+
+        dosagePassportCard.dir = lang.dir;
+        dosagePassportCard.innerHTML = `
+          <div class="bg-slate-900 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="text-[10px] font-mono uppercase tracking-widest text-teal-400 font-bold">ACHALA CLINICAL NODE • OPD DISCHARGE PASSPORT</p>
+              <h3 class="text-lg font-black mt-0.5">${lang.passportTitle}</h3>
+              <p class="text-[11px] text-slate-300">${lang.passportSub}</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-teal-500/20 border border-teal-400/40 text-[11px] font-bold text-teal-200">${lang.label}</span>
+          </div>
+          <div class="p-5 space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${medsHtml}</div>
+            <div class="rounded-2xl bg-amber-50 border border-amber-300 p-4 space-y-1.5">
+              <p class="text-[11px] font-black uppercase tracking-wider text-amber-800">⚠️ Cultural Diet &amp; Blocker Guardrails</p>
+              ${guardrailsHtml}
+            </div>
+            <div class="rounded-2xl bg-rose-50 border border-rose-200 p-4 space-y-1">
+              <p class="text-xs font-black text-rose-800">🚨 ${lang.redFlagTitle}</p>
+              <ul class="list-disc list-inside text-[11px] font-semibold text-rose-900 space-y-0.5">
+                ${lang.redFlags.map((f) => `<li>${f}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        `;
+
+        dosagePassportCard.querySelectorAll('.speak-med-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const med = preset.meds[Number(btn.dataset.speakMed)];
+            const slots = [];
+            if (med.m) slots.push(`${lang.morning} ${med.m} ${lang.tab}`);
+            if (med.a) slots.push(`${lang.afternoon} ${med.a} ${lang.tab}`);
+            if (med.n) slots.push(`${lang.night} ${med.n} ${lang.tab}`);
+            speakText(`${med.name}. ${slots.join(', ')}, ${lang[med.meal]}.`, lang.locale, 0.85);
+          });
+        });
+      }
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentPreset = btn.dataset.preset;
+          document.querySelectorAll('.preset-btn').forEach((b) => {
+            b.className = 'preset-btn px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 text-xs font-bold';
+          });
+          btn.className = 'preset-btn px-3 py-1.5 rounded-xl bg-teal-500/20 border border-teal-400 text-teal-200 text-xs font-bold';
+          renderDosagePassport();
+        });
+      });
+
+      document.getElementById('playFullPassportBtn').addEventListener('click', () => {
+        const lang = LANGUAGES[currentLangCode] || LANGUAGES.ar;
+        const preset = PRESETS[currentPreset] || PRESETS.anemia;
+        const lines = preset.meds.map((m) => `${m.name}, ${lang[m.meal]}`).concat(
+          preset.guardrails.map((g) => lang.guardrails[g])
+        );
+        speakText(lines.join('. '), lang.locale, 0.85);
+      });
+
+      // --- Sandbox Tab 3: Silent ICU & Dept QR ---
+      const icuTilesGrid = document.getElementById('icuTilesGrid');
+      const nurseLogList = document.getElementById('nurseLogList');
+      const deptPhraseBox = document.getElementById('deptPhraseBox');
+
+      function renderIcuAndDept() {
+        const lang = LANGUAGES[currentLangCode] || LANGUAGES.ar;
+
+        icuTilesGrid.innerHTML = lang.icuTiles.map((tile, idx) => `
+          <button type="button" data-icu="${idx}"
+            class="icu-tile-btn p-4 rounded-2xl bg-slate-900 hover:bg-indigo-950/60 border border-slate-700 hover:border-indigo-400 text-center space-y-1.5 transition-all active:scale-95">
+            <div class="text-2xl">${tile.icon}</div>
+            <p dir="${lang.dir}" class="text-xs sm:text-sm font-black text-white">${tile.native}</p>
+            <p class="text-[10px] text-indigo-300 font-semibold">Tap to Speak English</p>
+          </button>
+        `).join('');
+
+        icuTilesGrid.querySelectorAll('.icu-tile-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const tile = lang.icuTiles[Number(btn.dataset.icu)];
+            speakText(tile.en, 'en-IN', 0.98);
+            const time = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            const placeholder = nurseLogList.querySelector('.italic');
+            if (placeholder) nurseLogList.innerHTML = '';
+            const row = document.createElement('div');
+            row.className = 'p-2.5 rounded-xl bg-indigo-500/15 border border-indigo-400/35 text-indigo-100 flex items-center justify-between gap-2 fade-panel';
+            row.innerHTML = `<span><strong>${tile.icon}</strong> ${tile.en}</span><span class="font-mono text-[10px] text-indigo-300 shrink-0">${time}</span>`;
+            nurseLogList.prepend(row);
+          });
+        });
+
+        const phrase = lang.deptPhrases[currentDept] || lang.deptPhrases.desk;
+        deptPhraseBox.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-mono font-bold uppercase text-teal-400">TOKEN ADH-4829 • ${lang.label}</span>
+            <button id="playDeptPhraseBtn" type="button" class="px-3 py-1 rounded-lg bg-teal-400 text-slate-950 font-black text-[11px] hover:bg-teal-300">
+              ▶ Play Phrase
+            </button>
+          </div>
+          <p class="text-xs text-slate-400 italic">"${phrase.en}"</p>
+          <p dir="${lang.dir}" class="text-sm font-extrabold text-white leading-relaxed">${phrase.native}</p>
+          <p class="text-[10px] text-emerald-300 font-mono">✓ Zero PII stored • Allergy Flag: Penicillin Check Active</p>
+        `;
+        document.getElementById('playDeptPhraseBtn').addEventListener('click', () => {
+          speakText(phrase.native, lang.locale, 0.86);
+        });
+      }
+
+      document.getElementById('clearNurseLogBtn').addEventListener('click', () => {
+        nurseLogList.innerHTML = '<p class="text-slate-500 italic">Tap any bedside tile above to hear the spoken English nurse alert...</p>';
+      });
+
+      document.querySelectorAll('.dept-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentDept = btn.dataset.dept;
+          document.querySelectorAll('.dept-btn').forEach((b) => {
+            b.className = 'dept-btn px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 text-xs font-bold';
+          });
+          btn.className = 'dept-btn px-3 py-2 rounded-xl bg-teal-500/20 border border-teal-400 text-teal-200 text-xs font-bold';
+          renderIcuAndDept();
+        });
+      });
+
+      sandboxLangSelect.addEventListener('change', () => {
+        stopSpeech();
+        currentLangCode = sandboxLangSelect.value;
+        renderVoiceSandbox();
+        renderDosagePassport();
+        renderIcuAndDept();
+      });
+
+      renderVoiceSandbox();
+      renderDosagePassport();
+      renderIcuAndDept();
+
+      // ---------------------------------------------------------
+      // 6. COMPLETE ROADMAP CARDS (FILTERABLE)
+      // ---------------------------------------------------------
+      const ROADMAP_ITEMS = [
+        {
+          wave: 'p0', badge: 'LIVE NOW • P0', color: 'emerald', icon: '🎙️',
+          title: 'Live Medical Voice & Idiom Guardrails',
+          desc: 'Bidirectional browser translation across 7+ languages with spoken audio playback, noise-proof typed fallback, amber clinical cues, and 1-tap bilingual WhatsApp Takeaway.',
+          personas: 'Doctors • Int’l Desks • Clinics'
+        },
+        {
+          wave: 'w1', badge: 'WAVE 1 • PRO', color: 'amber', icon: '🔒',
+          title: 'Deterministic "Dosage-Lock" Safety Shield',
+          desc: 'Assembles dosages, timings, and durations from clinician-approved phrase templates with inline English back-translation—eliminating AI dosage hallucinations.',
+          personas: 'Doctors • Pharmacy • Legal'
+        },
+        {
+          wave: 'w1', badge: 'WAVE 1 • PRO', color: 'amber', icon: '🖼️',
+          title: 'Zero-Literacy Voice + Pictogram Care Passport',
+          desc: 'Calm replayable native audio briefings paired with visual 🌅/☀️/🌙 pill tiles and dedicated "Return to ER" emergency red-flag clips.',
+          personas: 'Patients • Elderly • Discharge Desk'
+        },
+        {
+          wave: 'w1', badge: 'WAVE 1 • PRO', color: 'amber', icon: '☕',
+          title: 'Cultural Diet, Fasting & Drug-Food Blockers',
+          desc: 'Auto-appends 45-min tea/coffee/milk spacing for Iron/Thyroid pills and religious fasting (Ramadan, Ekadashi, Navratri) medication safety prompts.',
+          personas: 'Pharmacy • Patients • Preventive Care'
+        },
+        {
+          wave: 'w2', badge: 'WAVE 2 • MOAT', color: 'indigo', icon: '🔄',
+          title: 'Closed-Loop "Teach-Back" Comprehension Verifier',
+          desc: 'Asks patients to repeat their medicine plan in their own voice, translates back to English, and flags dosage mismatches before discharge—generating NABH education proof.',
+          personas: 'Doctors • Hospital Quality / NABH'
+        },
+        {
+          wave: 'w2', badge: 'WAVE 2 • MOAT', color: 'indigo', icon: '🛏️',
+          title: 'Silent Bedside & Non-Verbal ICU Mode',
+          desc: '1-tap "Patient Cannot Speak" board for ICU, intubated, stroke, and throat-cancer wards. Tapping native visual tiles speaks urgent English alerts to nurses.',
+          personas: 'ICU Nurses • Oncology • Patients'
+        },
+        {
+          wave: 'w2', badge: 'WAVE 2 • MOAT', color: 'indigo', icon: '📱',
+          title: 'Zero-PII Department Handoff QR Token',
+          desc: 'Ephemeral QR carrying only language, audio preference & allergy flags—instantly loading Radiology, Lab, and Pharmacy phrase decks across the hospital.',
+          personas: 'Front Desk • Lab • Radiology • MVTFs'
+        },
+        {
+          wave: 'w3', badge: 'WAVE 3 • ENTERPRISE', color: 'cyan', icon: '🧠',
+          title: 'Specialty & Code-Mixed Dialect Intent Radar',
+          desc: 'Specialty packs (Cardiology, OB-GYN, Oncology, Pediatrics) decoding real code-mixed speech ("chest heavy aagtide") with 1-tap safe follow-up questions.',
+          personas: 'Specialists • Multi-Specialty Chains'
+        },
+        {
+          wave: 'w3', badge: 'WAVE 3 • ENTERPRISE', color: 'cyan', icon: '📜',
+          title: 'NABH Multilingual Billing & Consent Shield',
+          desc: 'Hospital-vetted audio walkthroughs for surgical packages, ICU co-pays, and prep—logging timestamped language acknowledgment while routing high-stakes legal consent to clinicians.',
+          personas: 'Hospital Directors • Billing • NABH'
+        }
+      ];
+
+      const roadmapGrid = document.getElementById('roadmapGrid');
+      function renderRoadmap(filterWave) {
+        const list = filterWave === 'all' ? ROADMAP_ITEMS : ROADMAP_ITEMS.filter((i) => i.wave === filterWave);
+        const badgeStyles = {
+          emerald: 'bg-emerald-500/15 border-emerald-400/35 text-emerald-300',
+          amber: 'bg-amber-400/15 border-amber-400/35 text-amber-300',
+          indigo: 'bg-indigo-500/15 border-indigo-400/35 text-indigo-300',
+          cyan: 'bg-cyan-500/15 border-cyan-400/35 text-cyan-300'
+        };
+        roadmapGrid.innerHTML = list.map((item) => `
+          <div class="rounded-3xl card-surface p-6 flex flex-col justify-between space-y-4 hover:border-teal-500/40 transition-all fade-panel">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-2xl">${item.icon}</span>
+                <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-mono font-bold ${badgeStyles[item.color]}">${item.badge}</span>
+              </div>
+              <h3 class="text-base font-black text-white leading-snug">${item.title}</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">${item.desc}</p>
+            </div>
+            <div class="pt-3 border-t border-slate-800/80 text-[11px] font-mono text-slate-400">
+              Built for: <span class="text-teal-300 font-semibold">${item.personas}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      document.querySelectorAll('.wave-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.wave-pill').forEach((b) => {
+            b.classList.remove('active');
+            b.classList.add('bg-slate-900', 'text-slate-300');
+          });
+          btn.classList.add('active');
+          btn.classList.remove('bg-slate-900', 'text-slate-300');
+          renderRoadmap(btn.dataset.wave);
+        });
+      });
+      renderRoadmap('all');
+
+      // ---------------------------------------------------------
+      // 7. PRICING TOGGLE & INTERACTIVE ROI CALCULATOR
+      // ---------------------------------------------------------
+      const billMonthlyBtn = document.getElementById('billMonthlyBtn');
+      const billAnnualBtn = document.getElementById('billAnnualBtn');
+
+      function setBilling(mode) {
+        const isAnnual = mode === 'annual';
+        billMonthlyBtn.className = isAnnual
+          ? 'px-4 py-2 rounded-xl text-xs font-black text-slate-400 hover:text-white transition-all'
+          : 'px-4 py-2 rounded-xl text-xs font-black bg-teal-400 text-slate-950 transition-all';
+        billAnnualBtn.className = isAnnual
+          ? 'px-4 py-2 rounded-xl text-xs font-black bg-teal-400 text-slate-950 transition-all'
+          : 'px-4 py-2 rounded-xl text-xs font-black text-slate-400 hover:text-white transition-all';
+
+        document.getElementById('priceStarter').textContent = isAnnual ? '₹24,990' : '₹2,499';
+        document.getElementById('periodStarter').textContent = isAnnual ? '/ year + GST' : '/ month + GST';
+        document.getElementById('subStarter').textContent = isAnnual ? 'Saves ₹4,998 (2 months free)' : 'Or ₹24,990/year (2 months free)';
+
+        document.getElementById('pricePro').textContent = isAnnual ? '₹99,990' : '₹9,999';
+        document.getElementById('periodPro').textContent = isAnnual ? '/ year + GST' : '/ month + GST';
+        document.getElementById('subPro').textContent = isAnnual ? '✓ ₹4,999 setup waived + 2 months free' : '+ ₹4,999 one-time setup & staff training (waived on annual)';
+      }
+
+      billMonthlyBtn.addEventListener('click', () => setBilling('monthly'));
+      billAnnualBtn.addEventListener('click', () => setBilling('annual'));
+
+      // ROI Calculator
+      const roiVisitsSlider = document.getElementById('roiVisitsSlider');
+      const roiVisitCostSlider = document.getElementById('roiVisitCostSlider');
+      const roiDesksSlider = document.getElementById('roiDesksSlider');
+
+      function formatINR(num) {
+        return '₹' + Math.round(num).toLocaleString('en-IN');
+      }
+
+      function updateROI() {
+        const visits = Number(roiVisitsSlider.value);
+        const costPerVisit = Number(roiVisitCostSlider.value);
+        const desks = Number(roiDesksSlider.value);
+
+        document.getElementById('roiVisitsVal').textContent = `${visits} visits`;
+        document.getElementById('roiVisitCostVal').textContent = formatINR(costPerVisit);
+        document.getElementById('roiDesksVal').textContent = `${desks} ${desks === 1 ? 'desk' : 'desks'}`;
+
+        const currentSpend = visits * costPerVisit;
+        let planCost = 2499;
+        let planName = 'Clinic Starter (up to 2 desks)';
+        if (desks > 10) {
+          planCost = 24999;
+          planName = 'Enterprise Clinical Node (Unlimited desks)';
+        } else if (desks > 2) {
+          planCost = 9999;
+          planName = 'Hospital Desk Pro (up to 10 desks)';
+        }
+
+        const monthlySavings = Math.max(0, currentSpend - planCost);
+        const annualSavings = monthlySavings * 12;
+
+        document.getElementById('roiCurrentSpend').textContent = formatINR(currentSpend);
+        document.getElementById('roiPlanCost').textContent = formatINR(planCost);
+        document.getElementById('roiPlanName').textContent = planName;
+
+        if (monthlySavings > 0) {
+          document.getElementById('roiAnnualSavings').textContent = `${formatINR(annualSavings)} / year`;
+          document.getElementById('roiMonthlySavings').textContent = `Saves ${formatINR(monthlySavings)} every month • Plus 24/7 multilingual coverage`;
+        } else {
+          document.getElementById('roiAnnualSavings').textContent = '10× Faster 24/7 Coverage';
+          document.getElementById('roiMonthlySavings').textContent = `Covers ${desks} desks across 7+ languages for ${formatINR(Math.round(planCost / 30))}/day`;
+        }
+      }
+
+      [roiVisitsSlider, roiVisitCostSlider, roiDesksSlider].forEach((s) => s.addEventListener('input', updateROI));
+      updateROI();
+
+      // Pre-select plan when clicking a pricing button
+      document.querySelectorAll('.plan-select-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const pPlan = document.getElementById('pPlan');
+          if (pPlan && btn.dataset.plan) {
+            pPlan.value = btn.dataset.plan;
+          }
+        });
+      });
+
+      // ---------------------------------------------------------
+      // 8. FAQ ACCORDION
+      // ---------------------------------------------------------
+      const FAQS = [
+        {
+          q: 'Do we need to replace or integrate with our current hospital software (HMS/EHR) to start?',
+          a: 'No. Achala Dhvani runs side-by-side inside Chrome or Safari on your existing computers, tablets, or coordinator phones today. Clinicians use 1-click Copy Text to paste structured English notes straight into any existing EHR. Deep HMS/ABDM integration is only added in Enterprise after a successful pilot.'
+        },
+        {
+          q: 'How does Achala Dhvani handle patient voice privacy and India’s DPDP Act?',
+          a: 'Voice processing happens in the browser with zero raw patient audio stored on external servers. Tapping the 1-click Clear button wipes the screen completely between patients—so there is zero data bleed across visits.'
+        },
+        {
+          q: 'What if our hospital serves languages beyond the 7 preview languages?',
+          a: 'The live preview showcases Arabic, Bengali, French, Kannada, Hindi, Tamil, and English. Under Hospital Desk Pro and Enterprise, additional regional and international patient corridor pairs (such as Swahili, Russian, Malayalam, Telugu, Somali, or Omani/Gulf dialects) can be configured for your workspace.'
+        },
+        {
+          q: 'Does it work in noisy emergency rooms or busy hospital lobbies?',
+          a: 'Yes. Alongside live voice capture, Achala Dhvani includes a dedicated noise-proof typed input bar that still outputs clear spoken native audio and bilingual WhatsApp takeaway cards.'
+        },
+        {
+          q: 'What about high-stakes surgical consent or oncology counseling?',
+          a: 'Achala Dhvani is built for rapid triage, daily OPD consults, bedside rounds, and post-discharge medication clarity. In alignment with clinical safety standards, high-stakes surgical or legal consent should always be confirmed directly with a qualified clinician or certified interpreter.'
+        },
+        {
+          q: 'How does the 14-day controlled pilot work?',
+          a: 'We activate one international desk or OPD room for 14 days (up to 50 consultations) at ₹0 with zero hardware or IT friction. If your doctors and coordinators love it, you can lock in our Founding Bengaluru Partner rate (20% off Year 1).'
+        }
+      ];
+
+      const faqList = document.getElementById('faqList');
+      faqList.innerHTML = FAQS.map((item, idx) => `
+        <div class="rounded-2xl card-surface overflow-hidden">
+          <button type="button" data-faq="${idx}" class="faq-btn w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-slate-900/70 transition-colors">
+            <span class="text-sm sm:text-base font-bold text-white">${item.q}</span>
+            <span class="faq-icon text-teal-400 font-mono font-black text-lg shrink-0">+</span>
+          </button>
+          <div class="faq-body hidden px-5 pb-4 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-slate-800/70 pt-3">
+            ${item.a}
+          </div>
+        </div>
+      `).join('');
+
+      faqList.querySelectorAll('.faq-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const body = btn.nextElementSibling;
+          const icon = btn.querySelector('.faq-icon');
+          const isOpen = !body.classList.contains('hidden');
+          body.classList.toggle('hidden');
+          icon.textContent = isOpen ? '+' : '−';
+        });
+      });
+
+      // ---------------------------------------------------------
+      // 9. PILOT FORM (WHATSAPP + EMAIL)
+      // ---------------------------------------------------------
+      function buildPilotSummary() {
+        const name = document.getElementById('pName').value.trim() || 'Team Member';
+        const role = document.getElementById('pRole').value;
+        const org = document.getElementById('pOrg').value.trim() || 'Hospital / Clinic';
+        const plan = document.getElementById('pPlan').value;
+        const langs = document.getElementById('pLangs').value.trim() || 'Arabic, Bengali, Kannada, Hindi';
+
+        return [
+          `Namaskara Achala Enterprises!`,
+          `I would like to book a demo / 14-day controlled pilot for *Achala Dhvani (Clinical Context Voice)*.`,
+          ``,
+          `• Name: ${name}`,
+          `• Role / Persona: ${role}`,
+          `• Organization: ${org}`,
+          `• Interested Plan: ${plan}`,
+          `• Key Patient Languages: ${langs}`
+        ].join('\n');
+      }
+
+      document.getElementById('pilotForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = buildPilotSummary();
+        window.open(`https://wa.me/917676206966?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+      });
+
+      document.getElementById('pilotEmailBtn').addEventListener('click', () => {
+        const subject = encodeURIComponent('Achala Dhvani — 14-Day Hospital/Clinic Pilot Request');
+        const body = encodeURIComponent(buildPilotSummary().replace(/\*/g, ''));
+        window.location.href = `mailto:director@achalaenterprises.in?subject=${subject}&body=${body}`;
+      });
+    })();
+  </script>
+</body>
+</html>
